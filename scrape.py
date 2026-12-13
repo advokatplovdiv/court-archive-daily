@@ -1,4 +1,8 @@
-"""Сваля публикуваните съдебни актове на съдилищата от courts.json.
+"""ДНЕВНО: новите публикувани актове на всички съдилища от courts.json (последните 7 дни).
+Обхождането назад е в отделните хранилища; тук всички съдилища са „готови назад“ и се правят само новите.
+В края: reports/<дата>.tsv - съд, редове с файл за 7 дни, нови; при отказ на списък - exit 1 (имейл от монитора).
+
+Сваля публикуваните съдебни актове на съдилищата от courts.json.
 
 Обхожда сайтовете на съдилищата седмица по седмица, от най-новото назад до 2021 г.
 За всеки акт с файл сваля файла от ЕПЕП, извлича текста и го пази заедно с
@@ -29,7 +33,7 @@ from bs4 import BeautifulSoup
 _CF = Path(__file__).resolve().parent / "courts.json"
 COURTS = json.loads(_CF.read_text(encoding="utf-8")) if _CF.exists() else {}
 START_LIMIT = dt.date(2021, 1, 1)      # докъде назад (по-старите - от dela.bg, court-archive-dela)
-UPDATE_WEEKS = 4                         # след като стигне 2021 г., всеки път преглежда последните 4 седмици
+UPDATE_WEEKS = 1                         # след като стигне 2021 г., всеки път преглежда последните 4 седмици
 PAUSE = float(os.environ.get("PAUSE", "1.0"))          # секунди между заявките
 JITTER = float(os.environ.get("JITTER", "0.0"))        # плюс случайни 0..JITTER секунди
 MAX_MINUTES = float(os.environ.get("MAX_MINUTES", "320"))
@@ -375,7 +379,7 @@ def load_state(court):
         return json.loads(p.read_text())
     today = dt.date.today()
     end = today + dt.timedelta(days=(6 - today.weekday()))   # неделя на текущата седмица
-    return {"cursor": end.isoformat(), "backfill_done": False, "text_ver": TEXT_VER}
+    return {"cursor": end.isoformat(), "backfill_done": True, "text_ver": TEXT_VER}   # дневно: само новите
 
 
 def save_state(court, st):
@@ -387,7 +391,7 @@ def git_commit(msg):
     global LAST_COMMIT
     for s in STORES.values():
         s.flush()
-    push_safe(["data", "state"], msg)
+    push_safe(["data", "state", "reports"], msg)
     LAST_COMMIT = time.time()
 
 
@@ -407,10 +411,16 @@ def push_safe(paths, msg):
 
 # ---------- основен цикъл ----------
 
+REPORT = {}   # съд -> [редове с файл, нови]
+
+
 def process_week(court, base, store, d1, d2):
     rows = list_period(base, d1, d2)
     new = [r for r in rows if r["guid"] not in store.done]
     log(f"{court} {bg(d1)}-{bg(d2)}: с файл {len(rows)}, нови {len(new)}")
+    REPORT.setdefault(court, [0, 0])
+    REPORT[court][0] += len(rows)
+    REPORT[court][1] += len(new)
     missed = []
     for r in new:
         if time_left() < 300 or STOP:
@@ -469,6 +479,34 @@ def reset_old(c):
         log(f"{c}: старите данни са с грешно извлечен текст - изтрити, започва отначало")
 
 
+def write_report():
+    """reports/<дата>.tsv: всеки съд - редове с файл за 7 дни и нови. Връща съдилищата, до които не се стигна или със списък с отказ."""
+    fails = set()
+    fp = STATE / "failed.txt"
+    if fp.exists():
+        bases = {b: c for c, b in COURTS.items()}
+        for line in fp.read_text(encoding="utf-8").splitlines():
+            b = line.split("\t")[0]
+            if b in bases:
+                fails.add(bases[b])
+        fp.unlink()                      # за дневното - само отказите от това пускане
+    rep = ROOT / "reports"
+    rep.mkdir(exist_ok=True)
+    lines = ["съд\tс файл (7 дни)\tнови\tбележка"]
+    missing = []
+    for c in COURTS:
+        rows, new = REPORT.get(c, ("", ""))
+        note = "ОТКАЗ на списък" if c in fails else ("не стигна времето" if c not in REPORT else "")
+        if note:
+            missing.append(c)
+        lines.append(f"{c}\t{rows}\t{new}\t{note}")
+    (rep / f"{dt.date.today().isoformat()}.tsv").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    zero = [c for c in COURTS if REPORT.get(c, [1])[0] == 0]
+    log(f"Отчет: {len(REPORT)}/{len(COURTS)} съдилища, нови общо {sum(v[1] for v in REPORT.values())}; "
+        f"без нито един акт за 7 дни: {', '.join(zero) or 'няма'}")
+    return missing
+
+
 def main():
     for c in COURTS:
         reset_old(c)
@@ -504,9 +542,13 @@ def main():
                 break
 
     save_all_states()
+    failed_now = write_report()
     git_commit(f"Архив: {RUN_ID}" + (f" (паузи {PAUSED_MIN} мин)" if PAUSED_MIN else ""))
     for c, st in STATES.items():
         log(f"{c}: следваща седмица назад до {st['cursor']}, свалени общо {len(STORES[c].done)}")
+    if failed_now:
+        log(f"ВНИМАНИЕ: {len(failed_now)} съдилища без обходен списък: {', '.join(failed_now)} - пускането се отбелязва като неуспешно")
+        return 1
     if PAUSED_MIN:
         log(f"ВНИМАНИЕ: сървърът отказваше, паузи общо {PAUSED_MIN} мин - пускането се отбелязва като неуспешно")
         return 1

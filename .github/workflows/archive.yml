@@ -1,8 +1,8 @@
-name: Courts archive
+name: Daily courts
 
 on:
   schedule:
-    - cron: "37 1,7,13,19 * * *"
+    - cron: "17 22 * * *"    # всеки ден 00:17 българско време
   workflow_dispatch:
     inputs:
       minutes:
@@ -13,7 +13,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: archive
+  group: daily
   cancel-in-progress: false
 
 jobs:
