@@ -1,5 +1,5 @@
 съд	с файл (7 дни)	нови	бележка
-rs_plovdiv	214	214	
+rs_plovdiv	214	45	
 os_shumen	27	27	
 adms_shumen	37	37	
 os_stzagora	24	24	
@@ -43,7 +43,7 @@ os_vratsa	16	16
 adms_vratsa	8	8	
 os_sliven	30	30	
 adms_sliven	26	26	
-os_targovishte	0	0	
+os_targovishte	16	16	
 adms_targovishte	51	51	
 os_dobrich	14	14	
 adms_dobrich	70	70	
@@ -74,7 +74,7 @@ rs_elena	3	3
 rs_pavlikeni	9	9	
 rs_svishtov	20	20	
 rs_gabrovo	17	17	
-rs_dryanovo	0	0	
+rs_dryanovo	4	4	
 rs_sevlievo	2	2	
 rs_tryavna	3	3	
 rs_sliven	85	85	
@@ -164,7 +164,7 @@ rs_etropole	4	4
 rs_ihtiman	0	0	
 rs_kostinbrod	10	10	
 rs_pirdop	5	5	
-rs_samokov	0	0	
+rs_samokov	6	6	
 rs_svoge	5	5	
 rs_slivnitsa	11	11	
 rs_pernik	26	26	
