@@ -1,0 +1,407 @@
+{
+ "211 Айтос": {
+  "host": "aytos-rs.justice.bg",
+  "acts": "https://aytos-rs.justice.bg/bg/4705"
+ },
+ "511 Ардино": {
+  "host": "ardino-rs.justice.bg",
+  "acts": "https://ardino-rs.justice.bg/bg/4775"
+ },
+ "531 Асеновград": {
+  "host": "asenovgrad-rs.justice.bg",
+  "acts": "https://asenovgrad-rs.justice.bg/bg/4845"
+ },
+ "321 Балчик": {
+  "host": "balchik-rs.justice.bg",
+  "acts": "https://balchik-rs.justice.bg/bg/4915"
+ },
+ "131 Белоградчик": {
+  "host": "belogradchik-rs.justice.bg",
+  "acts": "https://belogradchik-rs.justice.bg/bg/4985"
+ },
+ "161 Берковица": {
+  "host": "berkovitsa-rs.justice.bg",
+  "acts": "https://berkovitsa-rs.justice.bg/bg/5055"
+ },
+ "121 Благоевград": {
+  "host": "blagoevgrad-rs.justice.bg",
+  "acts": "https://blagoevgrad-rs.justice.bg/bg/5125"
+ },
+ "181 Ботевград": {
+  "host": "botevgrad-rs.justice.bg",
+  "acts": "https://botevgrad-rs.justice.bg/bg/5195"
+ },
+ "171 Брезник": {
+  "host": "breznik-rs.justice.bg",
+  "acts": "https://breznik-rs.justice.bg/bg/5265"
+ },
+ "212 Бургас": {
+  "host": "burgas-rs.justice.bg",
+  "acts": "https://burgas-rs.justice.bg/bg/5335"
+ },
+ "451 Бяла": {
+  "host": "byala-rs.justice.bg",
+  "acts": "https://byala-rs.justice.bg/bg/5475"
+ },
+ "141 Бяла Слатина": null,
+ "361 Велики Преслав": null,
+ "411 Велико Търново": null,
+ "521 Велинград": {
+  "host": "velingrad-rs.justice.bg",
+  "acts": "https://velingrad-rs.justice.bg/bg/5755"
+ },
+ "132 Видин": {
+  "host": "vidin-rs.justice.bg",
+  "acts": "https://vidin-rs.justice.bg/bg/5825"
+ },
+ "142 Враца": {
+  "host": "vratsa-rs.justice.bg",
+  "acts": "https://vratsa-rs.justice.bg/bg/5895"
+ },
+ "421 Габрово": {
+  "host": "gabrovo-rs.justice.bg",
+  "acts": "https://gabrovo-rs.justice.bg/bg/5965"
+ },
+ "322 Генерал Тошево": null,
+ "412 Горна Оряховица": null,
+ "122 Гоце Делчев": null,
+ "555 Гълъбово": {
+  "host": "galabovo-rs.justice.bg",
+  "acts": "https://galabovo-rs.justice.bg/bg/6245"
+ },
+ "541 Девин": {
+  "host": "devin-rs.justice.bg",
+  "acts": "https://devin-rs.justice.bg/bg/6315"
+ },
+ "312 Девня": {
+  "host": "devnya-rs.justice.bg",
+  "acts": "https://devnya-rs.justice.bg/bg/6385"
+ },
+ "561 Димитровград": {
+  "host": "dimitrovgrad-rs.justice.bg",
+  "acts": "https://dimitrovgrad-rs.justice.bg/bg/6455"
+ },
+ "323 Добрич": {
+  "host": "dobrich-rs.justice.bg",
+  "acts": "https://dobrich-rs.justice.bg/bg/6525"
+ },
+ "422 Дряново": {
+  "host": "dryanovo-rs.justice.bg",
+  "acts": "https://dryanovo-rs.justice.bg/bg/6595"
+ },
+ "341 Дулово": {
+  "host": "dulovo-rs.justice.bg",
+  "acts": "https://dulovo-rs.justice.bg/bg/6665"
+ },
+ "151 Дупница": {
+  "host": "dupnitsa-rs.justice.bg",
+  "acts": "https://dupnitsa-rs.justice.bg/bg/6735"
+ },
+ "413 Елена": {
+  "host": "elena-rs.justice.bg",
+  "acts": "https://elena-rs.justice.bg/bg/6805"
+ },
+ "182 Елин Пелин": null,
+ "231 Елхово": {
+  "host": "elhovo-rs.justice.bg",
+  "acts": "https://elhovo-rs.justice.bg/bg/6945"
+ },
+ "183 Етрополе": {
+  "host": "etropole-rs.justice.bg",
+  "acts": "https://etropole-rs.justice.bg/bg/7015"
+ },
+ "542 Златоград": {
+  "host": "zlatograd-rs.justice.bg",
+  "acts": "https://zlatograd-rs.justice.bg/bg/7085"
+ },
+ "512 Ивайловград": {
+  "host": "ivaylovgrad-rs.justice.bg",
+  "acts": "https://ivaylovgrad-rs.justice.bg/bg/7155"
+ },
+ "331 Исперих": {
+  "host": "isperih-rs.justice.bg",
+  "acts": "https://isperih-rs.justice.bg/bg/7225"
+ },
+ "184 Ихтиман": {
+  "host": "ihtiman-rs.justice.bg",
+  "acts": "https://ihtiman-rs.justice.bg/bg/7295"
+ },
+ "324 Каварна": {
+  "host": "kavarna-rs.justice.bg",
+  "acts": "https://kavarna-rs.justice.bg/bg/7365"
+ },
+ "551 Казанлък": {
+  "host": "kazanlak-rs.justice.bg",
+  "acts": "https://kazanlak-rs.justice.bg/bg/7435"
+ },
+ "532 Карлово": {
+  "host": "karlovo-rs.justice.bg",
+  "acts": "https://karlovo-rs.justice.bg/bg/7505"
+ },
+ "213 Карнобат": {
+  "host": "karnobat-rs.justice.bg",
+  "acts": "https://karnobat-rs.justice.bg/bg/7575"
+ },
+ "143 Кнежа": {
+  "host": "knezha-rs.justice.bg",
+  "acts": "https://knezha-rs.justice.bg/bg/7645"
+ },
+ "144 Козлодуй": {
+  "host": "kozloduy-rs.justice.bg",
+  "acts": "https://kozloduy-rs.justice.bg/bg/7715"
+ },
+ "185 Костинброд": {
+  "host": "kostinbrod-rs.justice.bg",
+  "acts": "https://kostinbrod-rs.justice.bg/bg/7785"
+ },
+ "221 Котел": {
+  "host": "kotel-rs.justice.bg",
+  "acts": "https://kotel-rs.justice.bg/bg/7855"
+ },
+ "513 Крумовград": {
+  "host": "krumovgrad-rs.justice.bg",
+  "acts": "https://krumovgrad-rs.justice.bg/bg/7925"
+ },
+ "332 Кубрат": {
+  "host": "kubrat-rs.justice.bg",
+  "acts": "https://kubrat-rs.justice.bg/bg/7995"
+ },
+ "133 Кула": {
+  "host": "kula-rs.justice.bg",
+  "acts": "https://kula-rs.justice.bg/bg/8065"
+ },
+ "514 Кърджали": {
+  "host": "kardzhali-rs.justice.bg",
+  "acts": "https://kardzhali-rs.justice.bg/bg/8135"
+ },
+ "152 Кюстендил": {
+  "host": "kyustendil-rs.justice.bg",
+  "acts": "https://kyustendil-rs.justice.bg/bg/8205"
+ },
+ "441 Левски": {
+  "host": "levski-rs.justice.bg",
+  "acts": "https://levski-rs.justice.bg/bg/8275"
+ },
+ "431 Ловеч": {
+  "host": "lovech-rs.justice.bg",
+  "acts": "https://lovech-rs.justice.bg/bg/8345"
+ },
+ "162 Лом": {
+  "host": "lom-rs.justice.bg",
+  "acts": "https://lom-rs.justice.bg/bg/8415"
+ },
+ "432 Луковит": {
+  "host": "lukovit-rs.justice.bg",
+  "acts": "https://lukovit-rs.justice.bg/bg/8485"
+ },
+ "543 Мадан": {
+  "host": "madan-rs.justice.bg",
+  "acts": "https://madan-rs.justice.bg/bg/8555"
+ },
+ "214 Малко Търново": null,
+ "145 Мездра": {
+  "host": "mezdra-rs.justice.bg",
+  "acts": "https://mezdra-rs.justice.bg/bg/8695"
+ },
+ "515 Момчилград": {
+  "host": "momchilgrad-rs.justice.bg",
+  "acts": "https://momchilgrad-rs.justice.bg/bg/8765"
+ },
+ "163 Монтана": {
+  "host": "montana-rs.justice.bg",
+  "acts": "https://montana-rs.justice.bg/bg/8835"
+ },
+ "215 Несебър": {
+  "host": "nesebar-rs.justice.bg",
+  "acts": "https://nesebar-rs.justice.bg/bg/8905"
+ },
+ "442 Никопол": {
+  "host": "nikopol-rs.justice.bg",
+  "acts": "https://nikopol-rs.justice.bg/bg/8975"
+ },
+ "222 Нова Загора": null,
+ "362 Нови Пазар": null,
+ "351 Омуртаг": {
+  "host": "omurtag-rs.justice.bg",
+  "acts": "https://omurtag-rs.justice.bg/bg/9185"
+ },
+ "146 Оряхово": {
+  "host": "oryahovo-rs.justice.bg",
+  "acts": "https://oryahovo-rs.justice.bg/bg/9255"
+ },
+ "414 Павликени": {
+  "host": "pavlikeni-rs.justice.bg",
+  "acts": "https://pavlikeni-rs.justice.bg/bg/9325"
+ },
+ "522 Пазарджик": {
+  "host": "pazardzhik-rs.justice.bg",
+  "acts": "https://pazardzhik-rs.justice.bg/bg/9395"
+ },
+ "523 Панагюрище": {
+  "host": "panagyurishte-rs.justice.bg",
+  "acts": "https://panagyurishte-rs.justice.bg/bg/9465"
+ },
+ "172 Перник": {
+  "host": "pernik-rs.justice.bg",
+  "acts": "https://pernik-rs.justice.bg/bg/9535"
+ },
+ "123 Петрич": {
+  "host": "petrich-rs.justice.bg",
+  "acts": "https://petrich-rs.justice.bg/bg/9605"
+ },
+ "524 Пещера": {
+  "host": "peshtera-rs.justice.bg",
+  "acts": "https://peshtera-rs.justice.bg/bg/16120"
+ },
+ "186 Пирдоп": {
+  "host": "pirdop-rs.justice.bg",
+  "acts": "https://pirdop-rs.justice.bg/bg/9745"
+ },
+ "443 Плевен": {
+  "host": "pleven-rs.justice.bg",
+  "acts": "https://pleven-rs.justice.bg/bg/9815"
+ },
+ "216 Поморие": {
+  "host": "pomorie-rs.justice.bg",
+  "acts": "https://pomorie-rs.justice.bg/bg/9955"
+ },
+ "352 Попово": {
+  "host": "popovo-rs.justice.bg",
+  "acts": "https://popovo-rs.justice.bg/bg/10025"
+ },
+ "313 Провадия": {
+  "host": "provadiya-rs.justice.bg",
+  "acts": "https://provadiya-rs.justice.bg/bg/10095"
+ },
+ "534 Първомай": {
+  "host": "parvomay-rs.justice.bg",
+  "acts": "https://parvomay-rs.justice.bg/bg/10165"
+ },
+ "552 Раднево": {
+  "host": "radnevo-rs.justice.bg",
+  "acts": "https://radnevo-rs.justice.bg/bg/10235"
+ },
+ "173 Радомир": {
+  "host": "radomir-rs.justice.bg",
+  "acts": "https://radomir-rs.justice.bg/bg/10305"
+ },
+ "333 Разград": {
+  "host": "razgrad-rs.justice.bg",
+  "acts": "https://razgrad-rs.justice.bg/bg/10375"
+ },
+ "124 Разлог": {
+  "host": "razlog-rs.justice.bg",
+  "acts": "https://razlog-rs.justice.bg/bg/10445"
+ },
+ "452 Русе": {
+  "host": "ruse-rs.justice.bg",
+  "acts": "https://ruse-rs.justice.bg/bg/10515"
+ },
+ "187 Самоков": {
+  "host": "samokov-rs.justice.bg",
+  "acts": "https://samokov-rs.justice.bg/bg/10585"
+ },
+ "125 Сандански": {
+  "host": "sandanski-rs.justice.bg",
+  "acts": "https://sandanski-rs.justice.bg/bg/10655"
+ },
+ "562 Свиленград": {
+  "host": "svilengrad-rs.justice.bg",
+  "acts": "https://svilengrad-rs.justice.bg/bg/10725"
+ },
+ "415 Свищов": {
+  "host": "svishtov-rs.justice.bg",
+  "acts": "https://svishtov-rs.justice.bg/bg/10795"
+ },
+ "188 Своге": {
+  "host": "svoge-rs.justice.bg",
+  "acts": "https://svoge-rs.justice.bg/bg/10865"
+ },
+ "423 Севлиево": {
+  "host": "sevlievo-rs.justice.bg",
+  "acts": "https://sevlievo-rs.justice.bg/bg/10935"
+ },
+ "342 Силистра": {
+  "host": "silistra-rs.justice.bg",
+  "acts": "https://silistra-rs.justice.bg/bg/11005"
+ },
+ "223 Сливен": {
+  "host": "sliven-rs.justice.bg",
+  "acts": "https://sliven-rs.justice.bg/bg/11075"
+ },
+ "189 Сливница": {
+  "host": "slivnitsa-rs.justice.bg",
+  "acts": "https://slivnitsa-rs.justice.bg/bg/11145"
+ },
+ "544 Смолян": {
+  "host": "smolyan-rs.justice.bg",
+  "acts": "https://smolyan-rs.justice.bg/bg/11215"
+ },
+ "1112 София": null,
+ "217 Средец": {
+  "host": "sredets-rs.justice.bg",
+  "acts": "https://sredets-rs.justice.bg/bg/11285"
+ },
+ "553 Стара Загора": null,
+ "325 Тервел": {
+  "host": "tervel-rs.justice.bg",
+  "acts": "https://tervel-rs.justice.bg/bg/11425"
+ },
+ "433 Тетевен": {
+  "host": "teteven-rs.justice.bg",
+  "acts": "https://teteven-rs.justice.bg/bg/11495"
+ },
+ "232 Тополовград": {
+  "host": "topolovgrad-rs.justice.bg",
+  "acts": "https://topolovgrad-rs.justice.bg/bg/11565"
+ },
+ "434 Троян": {
+  "host": "troyan-rs.justice.bg",
+  "acts": "https://troyan-rs.justice.bg/bg/11635"
+ },
+ "174 Трън": {
+  "host": "tran-rs.justice.bg",
+  "acts": "https://tran-rs.justice.bg/bg/11705"
+ },
+ "424 Трявна": {
+  "host": "tryavna-rs.justice.bg",
+  "acts": "https://tryavna-rs.justice.bg/bg/11775"
+ },
+ "343 Тутракан": {
+  "host": "tutrakan-rs.justice.bg",
+  "acts": "https://tutrakan-rs.justice.bg/bg/11845"
+ },
+ "353 Търговище": {
+  "host": "targovishte-rs.justice.bg",
+  "acts": "https://targovishte-rs.justice.bg/bg/11915"
+ },
+ "563 Харманли": {
+  "host": "harmanli-rs.justice.bg",
+  "acts": "https://harmanli-rs.justice.bg/bg/11985"
+ },
+ "564 Хасково": {
+  "host": "haskovo-rs.justice.bg",
+  "acts": "https://haskovo-rs.justice.bg/bg/12055"
+ },
+ "218 Царево": {
+  "host": "tsarevo-rs.justice.bg",
+  "acts": "https://tsarevo-rs.justice.bg/bg/12125"
+ },
+ "545 Чепеларе": {
+  "host": "chepelare-rs.justice.bg",
+  "acts": "https://chepelare-rs.justice.bg/bg/12195"
+ },
+ "444 Червен бряг": null,
+ "554 Чирпан": {
+  "host": "chirpan-rs.justice.bg",
+  "acts": "https://chirpan-rs.justice.bg/bg/12335"
+ },
+ "363 Шумен": {
+  "host": "shumen-rs.justice.bg",
+  "acts": "https://shumen-rs.justice.bg/bg/12405"
+ },
+ "233 Ямбол": {
+  "host": "yambol-rs.justice.bg",
+  "acts": "https://yambol-rs.justice.bg/bg/12475"
+ }
+}
