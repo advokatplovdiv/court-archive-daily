@@ -7,7 +7,7 @@ on:
     inputs:
       minutes:
         description: "Колко минути да работи"
-        default: "320"
+        default: "300"
 
 permissions:
   contents: write
@@ -34,9 +34,16 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq poppler-utils antiword
           pip install -q requests beautifulsoup4 striprtf
+      - name: CJEU (СЕС) - нови решения
+        env:
+          MAX_MINUTES: "30"
+        run: |
+          git config user.name "archive-bot"
+          git config user.email "archive-bot@users.noreply.github.com"
+          python cjeu.py
       - name: Run
         env:
-          MAX_MINUTES: ${{ github.event.inputs.minutes || '320' }}
+          MAX_MINUTES: ${{ github.event.inputs.minutes || '300' }}
           MAIL_FROM: ${{ secrets.MAIL_FROM }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
