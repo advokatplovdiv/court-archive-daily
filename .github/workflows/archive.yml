@@ -17,7 +17,7 @@ on:
 
 permissions:
   contents: write
-  actions: read      # за проверката "Днес вече?"
+  actions: write     # проверката "Днес вече?" и пускането на будилника (timer.yml)
 
 concurrency:
   group: daily
@@ -74,3 +74,8 @@ jobs:
           git config user.name "archive-bot"
           git config user.email "archive-bot@users.noreply.github.com"
           python scrape.py
+      - name: Будилник за утре
+        if: always() && steps.guard.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/timer.yml/dispatches" -f ref=main

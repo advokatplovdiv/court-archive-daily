@@ -1,0 +1,63 @@
+name: Daily timer
+
+# Будилник за ежедневното сваляне (16.12), без да се разчита на разписанието на GitHub.
+# Веригата: timer чака до 00:17 софийско време -> пуска archive.yml -> archive.yml накрая пуска timer -> ...
+# Едно пускане на timer чака най-много 5,5 ч; ако целта е по-далеч, пуска следващо timer и спира.
+# Пускане чрез workflow_dispatch тръгва веднага (не закъснява като разписанието).
+# Разписанието на час долу е само за да се вдигне веригата, ако е прекъснала.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "29 * * * *"
+
+permissions:
+  actions: write
+
+concurrency:
+  group: daily-timer
+  cancel-in-progress: false
+
+jobs:
+  timer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - name: Чакане и пускане
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R: ${{ github.repository }}
+          AT: "00:17"          # час на тръгване, софийско време
+          MAX_WAIT_MIN: "330"  # едно пускане чака най-много толкова
+        run: |
+          runs() {  # $1 = workflow, $2 = филтър на jq; брой пускания (без текущото)
+            gh api "repos/$R/actions/workflows/$1/runs?per_page=50&created=%3E%3D$since" \
+              --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID) | select($2)] | length"
+          }
+          dispatch() { gh api -X POST "repos/$R/actions/workflows/$1/dispatches" -f ref=main && echo "пуснат $1"; }
+          today=$(TZ=Europe/Sofia date +%Y-%m-%d); z=$(TZ=Europe/Sofia date +%z)
+          since=$(date -u -d "$today 00:00 $z" +%FT%TZ)
+          live='.status == "in_progress" or .status == "queued" or .status == "pending" or .status == "waiting"'
+
+          # Само една верига: ако вече върви друг будилник или сваляне - нищо (свалянето накрая пуска будилник)
+          since=$(date -u -d '-2 days' +%FT%TZ)
+          if [ "$(runs timer.yml "$live")" -gt 0 ] || [ "$(runs archive.yml "$live")" -gt 0 ]; then
+            echo "Веригата върви - нищо."; exit 0
+          fi
+          since=$(date -u -d "$today 00:00 $z" +%FT%TZ)
+
+          now=$(date +%s); target=$(date -d "$today $AT $z" +%s)
+          ok=$(runs archive.yml '.conclusion == "success" or .status == "in_progress"')
+          all=$(runs archive.yml 'true')
+          if [ "$now" -ge "$target" ] && [ "$ok" -eq 0 ] && [ "$all" -lt 3 ]; then
+            echo "Днес още няма успешно сваляне (опити: $all) - пускам веднага."
+            dispatch archive.yml; exit 0
+          fi
+          [ "$now" -ge "$target" ] && target=$(date -d "$(TZ=Europe/Sofia date -d tomorrow +%Y-%m-%d) $AT $(TZ=Europe/Sofia date -d tomorrow +%z)" +%s)
+          wait=$(( target - now ))
+          echo "До $(TZ=Europe/Sofia date -d "@$target" '+%Y-%m-%d %H:%M') София: $(( wait / 60 )) мин"
+          if [ "$wait" -gt $(( MAX_WAIT_MIN * 60 )) ]; then
+            sleep $(( MAX_WAIT_MIN * 60 )); dispatch timer.yml; exit 0
+          fi
+          sleep "$wait"
+          dispatch archive.yml
