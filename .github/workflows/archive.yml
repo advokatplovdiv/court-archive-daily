@@ -2,7 +2,13 @@ name: Daily courts
 
 on:
   schedule:
-    - cron: "17 22 * * *"    # всеки ден 00:17 българско време
+    - cron: "17 22 * * *"    # всеки ден 00:17 българско време (основно)
+    # Резерви (16.12): GitHub често закъснява с часове или пропуска разписанието.
+    # Стъпката "Днес вече?" спира резервата за ~20 сек, ако днес (софийско време) вече има успешно пускане.
+    - cron: "47 0 * * *"     # 02:47
+    - cron: "23 2 * * *"     # 04:23
+    - cron: "41 4 * * *"     # 06:41
+    - cron: "13 7 * * *"     # 09:13
   workflow_dispatch:
     inputs:
       minutes:
@@ -11,6 +17,7 @@ on:
 
 permissions:
   contents: write
+  actions: read      # за проверката "Днес вече?"
 
 concurrency:
   group: daily
@@ -22,19 +29,34 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
+      - name: Днес вече?
+        id: guard
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then echo "skip=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          since=$(date -u -d "$(TZ=Europe/Sofia date +%Y-%m-%d) 00:00 $(TZ=Europe/Sofia date +%z)" +%FT%TZ)
+          n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/archive.yml/runs?created=%3E%3D$since&per_page=50" \
+               --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID) | select(.conclusion == \"success\" or .status == \"in_progress\")] | length")
+          echo "Успешни пускания днес (от $since): $n"
+          if [ "${n:-0}" -gt 0 ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; else echo "skip=false" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v4
+        if: steps.guard.outputs.skip != 'true'
         with:
           ref: main
           fetch-depth: 1
       - uses: actions/setup-python@v5
+        if: steps.guard.outputs.skip != 'true'
         with:
           python-version: "3.12"
       - name: Install tools
+        if: steps.guard.outputs.skip != 'true'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq poppler-utils antiword
           pip install -q requests beautifulsoup4 striprtf
       - name: CJEU (СЕС) - нови решения
+        if: steps.guard.outputs.skip != 'true'
         env:
           MAX_MINUTES: "30"
         run: |
@@ -42,6 +64,7 @@ jobs:
           git config user.email "archive-bot@users.noreply.github.com"
           python cjeu.py
       - name: Run
+        if: steps.guard.outputs.skip != 'true'
         env:
           MAX_MINUTES: ${{ github.event.inputs.minutes || '300' }}
           MAIL_FROM: ${{ secrets.MAIL_FROM }}
