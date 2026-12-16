@@ -1,6 +1,6 @@
-"""ДНЕВНО: новите публикувани актове на всички съдилища от courts.json (последните 7 дни).
+"""ДНЕВНО: новите публикувани актове на всички съдилища от courts.json (последните 4 седмици по дата на акта).
 Обхождането назад е в отделните хранилища; тук всички съдилища са „готови назад“ и се правят само новите.
-В края: reports/<дата>.tsv - съд, редове с файл за 7 дни, нови; при отказ на списък - exit 1 (имейл от монитора).
+В края: reports/<дата>.tsv - съд, редове с файл за 4 седмици, нови; при отказ на списък - exit 1 (имейл от монитора).
 
 Сваля публикуваните съдебни актове на съдилищата от courts.json.
 
@@ -33,7 +33,7 @@ from bs4 import BeautifulSoup
 _CF = Path(__file__).resolve().parent / "courts.json"
 COURTS = json.loads(_CF.read_text(encoding="utf-8")) if _CF.exists() else {}
 START_LIMIT = dt.date(2021, 1, 1)      # докъде назад (по-старите - от dela.bg, court-archive-dela)
-UPDATE_WEEKS = 1                         # след като стигне 2021 г., всеки път преглежда последните 4 седмици
+UPDATE_WEEKS = int(os.environ.get("UPDATE_WEEKS", "4"))   # 4 седмици назад по дата на акта (16.12): съдът качва файла и седмици по-късно
 PAUSE = float(os.environ.get("PAUSE", "1.0"))          # секунди между заявките
 JITTER = float(os.environ.get("JITTER", "0.0"))        # плюс случайни 0..JITTER секунди
 MAX_MINUTES = float(os.environ.get("MAX_MINUTES", "320"))
@@ -480,7 +480,7 @@ def reset_old(c):
 
 
 def write_report():
-    """reports/<дата>.tsv: всеки съд - редове с файл за 7 дни и нови. Връща съдилищата, до които не се стигна или със списък с отказ."""
+    """reports/<дата>.tsv: всеки съд - редове с файл за 4 седмици и нови. Връща съдилищата, до които не се стигна или със списък с отказ."""
     fails = set()
     fp = STATE / "failed.txt"
     if fp.exists():
@@ -492,7 +492,7 @@ def write_report():
         fp.unlink()                      # за дневното - само отказите от това пускане
     rep = ROOT / "reports"
     rep.mkdir(exist_ok=True)
-    lines = ["съд\tс файл (7 дни)\tнови\tбележка"]
+    lines = ["съд\tс файл (4 седм.)\tнови\tбележка"]
     missing = []
     for c in COURTS:
         rows, new = REPORT.get(c, ("", ""))
@@ -503,7 +503,7 @@ def write_report():
     (rep / f"{dt.date.today().isoformat()}.tsv").write_text("\n".join(lines) + "\n", encoding="utf-8")
     zero = [c for c in COURTS if REPORT.get(c, [1])[0] == 0]
     log(f"Отчет: {len(REPORT)}/{len(COURTS)} съдилища, нови общо {sum(v[1] for v in REPORT.values())}; "
-        f"без нито един акт за 7 дни: {', '.join(zero) or 'няма'}")
+        f"без нито един акт за 4 седмици: {', '.join(zero) or 'няма'}")
     return missing
 
 
@@ -515,13 +515,21 @@ def main():
         STORES[c] = Store(c)
 
     # 1) нови актове: последните седмици, ако обхождането назад е приключило
-    for c, base in COURTS.items():
-        if STATES[c].get("backfill_done"):
-            end = dt.date.today()
-            for w in range(UPDATE_WEEKS):
-                d2 = end - dt.timedelta(days=7 * w)
-                if not process_week(c, base, STORES[c], d2 - dt.timedelta(days=6), d2):
-                    break
+    #    първо последната седмица за всички съдилища, после предишната и т.н. - ако времето не стигне, остават най-старите
+    end = dt.date.today()
+    failed = set()
+    for w in range(UPDATE_WEEKS):
+        if time_left() <= 300 or STOP:
+            break
+        d2 = end - dt.timedelta(days=7 * w)
+        for c, base in COURTS.items():
+            if c in failed or not STATES[c].get("backfill_done"):
+                continue
+            if time_left() <= 300 or STOP:
+                break
+            if not process_week(c, base, STORES[c], d2 - dt.timedelta(days=6), d2):
+                failed.add(c)
+        log(f"седмица {w + 1}/{UPDATE_WEEKS} ({d2 - dt.timedelta(days=6)} - {d2}) - минати всички съдилища")
 
     # 2) обхождане назад, редувайки съдилищата по седмица
     active = [c for c in COURTS if not STATES[c].get("backfill_done")]
