@@ -1,0 +1,244 @@
+{
+ "pass_start": "2026-12-21T21:15:51Z",
+ "pass_end": null,
+ "done": [
+  "rs_plovdiv",
+  "os_shumen",
+  "adms_shumen",
+  "os_stzagora",
+  "adms_stzagora",
+  "sgs",
+  "os_blagoevgrad",
+  "adms_blagoevgrad",
+  "rs_varna",
+  "adms_varna",
+  "os_vtarnovo",
+  "adms_vtarnovo",
+  "os_yambol",
+  "adms_yambol",
+  "adms_burgas",
+  "os_pazardzhik",
+  "adms_pazardzhik",
+  "os_pleven",
+  "adms_pleven"
+ ],
+ "cov": {
+  "rs_plovdiv": {
+   "try": "2026-12-21T21:17:09Z",
+   "first": "2026-12-21T21:17:09Z",
+   "last_ok_try": true,
+   "rows": 448,
+   "new": 48,
+   "sec": 77,
+   "ok": "2026-12-21T21:17:09Z",
+   "err": ""
+  },
+  "os_shumen": {
+   "try": "2026-12-21T21:17:16Z",
+   "first": "2026-12-21T21:17:16Z",
+   "last_ok_try": true,
+   "rows": 40,
+   "new": 2,
+   "sec": 7,
+   "ok": "2026-12-21T21:17:16Z",
+   "err": ""
+  },
+  "adms_shumen": {
+   "try": "2026-12-21T21:17:20Z",
+   "first": "2026-12-21T21:17:20Z",
+   "last_ok_try": true,
+   "rows": 89,
+   "new": 0,
+   "sec": 3,
+   "ok": "2026-12-21T21:17:20Z",
+   "err": ""
+  },
+  "os_stzagora": {
+   "try": "2026-12-21T21:17:31Z",
+   "first": "2026-12-21T21:17:31Z",
+   "last_ok_try": true,
+   "rows": 42,
+   "new": 4,
+   "sec": 11,
+   "ok": "2026-12-21T21:17:31Z",
+   "err": ""
+  },
+  "adms_stzagora": {
+   "try": "2026-12-21T21:17:42Z",
+   "first": "2026-12-21T21:17:42Z",
+   "last_ok_try": true,
+   "rows": 207,
+   "new": 4,
+   "sec": 10,
+   "ok": "2026-12-21T21:17:42Z",
+   "err": ""
+  },
+  "sgs": {
+   "try": "2026-12-21T21:17:51Z",
+   "first": "2026-12-21T21:17:51Z",
+   "last_ok_try": true,
+   "rows": 596,
+   "new": 0,
+   "sec": 9,
+   "ok": "2026-12-21T21:17:51Z",
+   "err": ""
+  },
+  "os_blagoevgrad": {
+   "try": "2026-12-21T21:18:11Z",
+   "first": "2026-12-21T21:18:11Z",
+   "last_ok_try": true,
+   "rows": 299,
+   "new": 8,
+   "sec": 20,
+   "ok": "2026-12-21T21:18:11Z",
+   "err": ""
+  },
+  "adms_blagoevgrad": {
+   "try": "2026-12-21T21:18:21Z",
+   "first": "2026-12-21T21:18:21Z",
+   "last_ok_try": true,
+   "rows": 91,
+   "new": 3,
+   "sec": 9,
+   "ok": "2026-12-21T21:18:21Z",
+   "err": ""
+  },
+  "rs_varna": {
+   "try": "2026-12-21T21:19:24Z",
+   "first": "2026-12-21T21:19:24Z",
+   "last_ok_try": true,
+   "rows": 367,
+   "new": 30,
+   "sec": 62,
+   "ok": "2026-12-21T21:19:24Z",
+   "err": ""
+  },
+  "adms_varna": {
+   "try": "2026-12-21T21:19:28Z",
+   "first": "2026-12-21T21:19:28Z",
+   "last_ok_try": true,
+   "rows": 583,
+   "new": 0,
+   "sec": 4,
+   "ok": "2026-12-21T21:19:28Z",
+   "err": ""
+  },
+  "os_vtarnovo": {
+   "try": "2026-12-21T21:19:46Z",
+   "first": "2026-12-21T21:19:46Z",
+   "last_ok_try": true,
+   "rows": 45,
+   "new": 7,
+   "sec": 18,
+   "ok": "2026-12-21T21:19:46Z",
+   "err": ""
+  },
+  "adms_vtarnovo": {
+   "try": "2026-12-21T21:19:50Z",
+   "first": "2026-12-21T21:19:50Z",
+   "last_ok_try": true,
+   "rows": 152,
+   "new": 0,
+   "sec": 3,
+   "ok": "2026-12-21T21:19:50Z",
+   "err": ""
+  },
+  "os_yambol": {
+   "try": "2026-12-21T21:19:55Z",
+   "first": "2026-12-21T21:19:55Z",
+   "last_ok_try": true,
+   "rows": 19,
+   "new": 0,
+   "sec": 4,
+   "ok": "2026-12-21T21:19:55Z",
+   "err": ""
+  },
+  "adms_yambol": {
+   "try": "2026-12-21T21:20:05Z",
+   "first": "2026-12-21T21:20:05Z",
+   "last_ok_try": true,
+   "rows": 92,
+   "new": 4,
+   "sec": 10,
+   "ok": "2026-12-21T21:20:05Z",
+   "err": ""
+  },
+  "adms_burgas": {
+   "try": "2026-12-21T21:20:40Z",
+   "first": "2026-12-21T21:20:40Z",
+   "last_ok_try": true,
+   "rows": 537,
+   "new": 20,
+   "sec": 34,
+   "ok": "2026-12-21T21:20:40Z",
+   "err": ""
+  },
+  "os_pazardzhik": {
+   "try": "2026-12-21T21:20:52Z",
+   "first": "2026-12-21T21:20:52Z",
+   "last_ok_try": true,
+   "rows": 154,
+   "new": 4,
+   "sec": 12,
+   "ok": "2026-12-21T21:20:52Z",
+   "err": ""
+  },
+  "adms_pazardzhik": {
+   "try": "2026-12-21T21:21:02Z",
+   "first": "2026-12-21T21:21:02Z",
+   "last_ok_try": true,
+   "rows": 177,
+   "new": 3,
+   "sec": 9,
+   "ok": "2026-12-21T21:21:02Z",
+   "err": ""
+  },
+  "os_pleven": {
+   "try": "2026-12-21T21:21:14Z",
+   "first": "2026-12-21T21:21:14Z",
+   "last_ok_try": true,
+   "rows": 98,
+   "new": 5,
+   "sec": 11,
+   "ok": "2026-12-21T21:21:14Z",
+   "err": ""
+  },
+  "adms_pleven": {
+   "try": "2026-12-21T21:21:18Z",
+   "first": "2026-12-21T21:21:18Z",
+   "last_ok_try": true,
+   "rows": 179,
+   "new": 0,
+   "sec": 4,
+   "ok": "2026-12-21T21:21:18Z",
+   "err": ""
+  }
+ },
+ "hist": {
+  "2026-12-21": {
+   "rs_plovdiv": 48,
+   "os_shumen": 2,
+   "adms_shumen": 0,
+   "os_stzagora": 4,
+   "adms_stzagora": 4,
+   "sgs": 0,
+   "os_blagoevgrad": 8,
+   "adms_blagoevgrad": 3,
+   "rs_varna": 30,
+   "adms_varna": 0,
+   "os_vtarnovo": 7,
+   "adms_vtarnovo": 0,
+   "os_yambol": 0,
+   "adms_yambol": 4,
+   "adms_burgas": 20,
+   "os_pazardzhik": 4,
+   "adms_pazardzhik": 3,
+   "os_pleven": 5,
+   "adms_pleven": 0
+  }
+ },
+ "report_shown": null,
+ "alarm_shown": null,
+ "passes": [],
+ "retried": []
+}
