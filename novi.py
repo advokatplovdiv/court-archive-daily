@@ -280,7 +280,7 @@ def do_pass(st, commit=None):
             st["done"].append(s)
         log(f"{s}: {'ОК' if ok else 'НЕУСПЕШНО'} - с файл {rows}, нови {new}{' - ' + err if err else ''} ({c['sec']} сек)")
         save(st)
-        if commit and time.time() - last_commit > 20 * 60:
+        if commit and time.time() - last_commit > 5 * 60:
             commit(f"Нови актове: междинно ({len(st['done'])}/{len(sources())})")
             last_commit = time.time()
     # неуспелите от това обхождане - още веднъж в края

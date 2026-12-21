@@ -101,8 +101,23 @@ def notify():
     novi.save(st)
 
 
+def _heartbeat():
+    """На всеки 10 мин записва log.txt и състоянието - да се вижда докъде е стигнал и при дълъг съд."""
+    import threading
+
+    def run():
+        while True:
+            time.sleep(600)
+            try:
+                novi.E.push_safe(["log.txt", "state/novi.json"], "Нови актове: ход")
+            except Exception as e:  # noqa
+                novi.log("записът на хода не стана:", e)
+    threading.Thread(target=run, daemon=True).start()
+
+
 def main():
     novi.log(f"--- пазач {RUN}: до {LIMIT / 60:.0f} мин ---")
+    _heartbeat()
     last_save = 0
     while time.time() < T0 + LIMIT - 600:
         if not alive("watch.yml"):
