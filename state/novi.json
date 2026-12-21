@@ -173,7 +173,8 @@
   "rs_pernik",
   "rs_breznik",
   "rs_radomir",
-  "rs_tran"
+  "rs_tran",
+  "vas"
  ],
  "cov": {
   "rs_plovdiv": {
@@ -1895,6 +1896,16 @@
    "sec": 3,
    "ok": "2026-12-21T21:52:45Z",
    "err": ""
+  },
+  "vas": {
+   "try": "2026-12-21T23:15:46Z",
+   "first": "2026-12-21T23:15:46Z",
+   "last_ok_try": true,
+   "rows": 1134,
+   "new": 1134,
+   "sec": 4981,
+   "ok": "2026-12-21T23:15:46Z",
+   "err": ""
   }
  },
  "hist": {
@@ -2070,7 +2081,8 @@
    "rs_pernik": 6,
    "rs_breznik": 7,
    "rs_radomir": 0,
-   "rs_tran": 0
+   "rs_tran": 0,
+   "vas": 1134
   }
  },
  "report_shown": null,
