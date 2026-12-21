@@ -1,6 +1,6 @@
 {
  "pass_start": "2026-12-21T21:15:51Z",
- "pass_end": null,
+ "pass_end": "2026-12-21T23:25:00Z",
  "done": [
   "rs_plovdiv",
   "os_shumen",
@@ -174,7 +174,8 @@
   "rs_breznik",
   "rs_radomir",
   "rs_tran",
-  "vas"
+  "vas",
+  "cjeu"
  ],
  "cov": {
   "rs_plovdiv": {
@@ -1906,6 +1907,16 @@
    "sec": 4981,
    "ok": "2026-12-21T23:15:46Z",
    "err": ""
+  },
+  "cjeu": {
+   "try": "2026-12-21T23:25:00Z",
+   "first": "2026-12-21T23:25:00Z",
+   "last_ok_try": true,
+   "rows": 0,
+   "new": 95,
+   "sec": 554,
+   "ok": "2026-12-21T23:25:00Z",
+   "err": ""
   }
  },
  "hist": {
@@ -2082,11 +2093,19 @@
    "rs_breznik": 7,
    "rs_radomir": 0,
    "rs_tran": 0,
-   "vas": 1134
+   "vas": 1134,
+   "cjeu": 95
   }
  },
  "report_shown": null,
  "alarm_shown": null,
- "passes": [],
+ "passes": [
+  {
+   "start": "2026-12-21T21:15:51Z",
+   "end": "2026-12-21T23:25:00Z",
+   "bad": [],
+   "new": 2060
+  }
+ ],
  "retried": []
 }

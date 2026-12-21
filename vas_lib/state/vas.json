@@ -1,1 +1,7 @@
-{"cursor": "2009-12-31", "backfill_done": true}
+{
+ "cursor": "2009-12-31",
+ "backfill_done": true,
+ "retry_days": {
+  "2026-12-21": 0
+ }
+}
