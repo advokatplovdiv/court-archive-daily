@@ -1,8 +1,4 @@
-"""ДНЕВНО: новите публикувани актове на всички съдилища от courts.json (последните 4 седмици по дата на акта).
-Обхождането назад е в отделните хранилища; тук всички съдилища са „готови назад“ и се правят само новите.
-В края: reports/<дата>.tsv - съд, редове с файл за 4 седмици, нови; при отказ на списък - exit 1 (имейл от монитора).
-
-Сваля публикуваните съдебни актове на съдилищата от courts.json.
+"""Сваля публикуваните съдебни актове на съдилищата от courts.json.
 
 Обхожда сайтовете на съдилищата седмица по седмица, от най-новото назад до 2021 г.
 За всеки акт с файл сваля файла от ЕПЕП, извлича текста и го пази заедно с
@@ -33,7 +29,7 @@ from bs4 import BeautifulSoup
 _CF = Path(__file__).resolve().parent / "courts.json"
 COURTS = json.loads(_CF.read_text(encoding="utf-8")) if _CF.exists() else {}
 START_LIMIT = dt.date(2021, 1, 1)      # докъде назад (по-старите - от dela.bg, court-archive-dela)
-UPDATE_WEEKS = int(os.environ.get("UPDATE_WEEKS", "4"))   # 4 седмици назад по дата на акта (16.12): съдът качва файла и седмици по-късно
+UPDATE_WEEKS = 0                         # новите актове ги тегли court-archive-daily; тук само назад до 2021 г.
 PAUSE = float(os.environ.get("PAUSE", "1.0"))          # секунди между заявките
 JITTER = float(os.environ.get("JITTER", "0.0"))        # плюс случайни 0..JITTER секунди
 MAX_MINUTES = float(os.environ.get("MAX_MINUTES", "320"))
@@ -57,8 +53,55 @@ S = requests.Session()
 S.headers["User-Agent"] = "court-archive (archive of published court acts)"
 
 
+LOGFILE = os.environ.get("LOGFILE")
+
+
 def log(*a):
-    print(*a, flush=True)
+    line = " ".join(str(x) for x in a)
+    try:
+        LAST_ACT[0] = time.time()
+    except NameError:
+        pass
+    print(line, flush=True)
+    if LOGFILE:
+        with open(LOGFILE, "a", encoding="utf-8") as f:
+            f.write(dt.datetime.now().strftime("%Y-%m-%d %H:%M ") + line + "\n")
+
+
+# ---------- пазач: ако 40 минути няма никаква дейност (увиснала заявка или файл), програмата спира сама;
+# часовата задача в Windows я пуска наново и тя продължава от state/ ----------
+import threading
+WATCHDOG_MIN = float(os.environ.get("WATCHDOG_MIN", "40"))
+LAST_ACT = [time.time()]
+
+
+def touch():
+    LAST_ACT[0] = time.time()
+
+
+def _watchdog():
+    while True:
+        time.sleep(60)
+        idle = (time.time() - LAST_ACT[0]) / 60
+        if idle > WATCHDOG_MIN:
+            try:
+                log(f"  пазач: {idle:.0f} мин без дейност - спирам; часовата задача ще пусне наново")
+            finally:
+                os._exit(3)
+
+
+_orig_request = S.request
+
+
+def _request(*a, **kw):
+    touch()
+    try:
+        return _orig_request(*a, **kw)
+    finally:
+        touch()
+
+
+S.request = _request
 
 
 def time_left():
@@ -236,6 +279,28 @@ def note_failed(base, day, kind):
         f.write(f"{base}\t{bg(day)}\t{kind}\n")
 
 
+# ---------- филтър (filters.json, чете се всяка седмица; 14.12, Колио) ----------
+# Пропуснатите не се свалят, а се записват в state/skipped.txt, за да могат да се досвалят по-късно.
+# Ако filters.json липсва или е развален - сваля всичко, както преди.
+
+def load_filters():
+    f = ROOT / "filters.json"
+    try:
+        d = json.loads(f.read_text(encoding="utf-8"))
+        return {"skip_case_kinds": set(d.get("skip_case_kinds", [])),
+                "skip_act_kinds": set(d.get("skip_act_kinds", []))}
+    except Exception:  # noqa
+        return {"skip_case_kinds": set(), "skip_act_kinds": set()}
+
+
+def note_skipped(court, rows):
+    STATE.mkdir(exist_ok=True)
+    with open(STATE / "skipped.txt", "a", encoding="utf-8") as f:
+        for r in rows:
+            f.write(f"{court}\t{r['act_date']}\t{r['case_kind']}\t{r['case_no']}/{r['case_year']}"
+                    f"\t{r['act_kind']}\t{r['guid']}\t{r['motives_guid']}\n")
+
+
 # ---------- сваляне и текст ----------
 
 def is_blank(data):
@@ -296,7 +361,10 @@ def to_text(data):
     head = data[:8]
     try:
         if head.startswith(b"%PDF"):
-            return "pdf", run_tool(["pdftotext", "-enc", "UTF-8", "{f}", "-"], data, ".pdf")
+            if shutil.which("pdftotext"):
+                return "pdf", run_tool(["pdftotext", "-enc", "UTF-8", "{f}", "-"], data, ".pdf")
+            from pypdf import PdfReader          # на лаптопа (Windows) няма pdftotext
+            return "pdf", "\n".join((p.extract_text() or "") for p in PdfReader(io.BytesIO(data)).pages)
         if head.startswith(b"PK"):
             return "docx", docx_text(data)
         if head.startswith(b"\xd0\xcf\x11\xe0"):
@@ -379,7 +447,7 @@ def load_state(court):
         return json.loads(p.read_text())
     today = dt.date.today()
     end = today + dt.timedelta(days=(6 - today.weekday()))   # неделя на текущата седмица
-    return {"cursor": end.isoformat(), "backfill_done": True, "text_ver": TEXT_VER}   # дневно: само новите
+    return {"cursor": end.isoformat(), "backfill_done": False, "text_ver": TEXT_VER}
 
 
 def save_state(court, st):
@@ -391,12 +459,14 @@ def git_commit(msg):
     global LAST_COMMIT
     for s in STORES.values():
         s.flush()
-    push_safe(["data", "state", "reports"], msg)
+    push_safe(["data", "state"], msg)
     LAST_COMMIT = time.time()
 
 
 def push_safe(paths, msg):
     """Записва в GitHub; ако друг скрипт е записал междувременно, първо взима неговите промени."""
+    if os.environ.get("NO_GIT"):          # на лаптопа: само файловете, без GitHub
+        return
     subprocess.run(["git", "add", "-A", *paths], cwd=ROOT)
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode == 0:
         return
@@ -411,16 +481,18 @@ def push_safe(paths, msg):
 
 # ---------- основен цикъл ----------
 
-REPORT = {}   # съд -> [редове с файл, нови]
-
-
 def process_week(court, base, store, d1, d2):
     rows = list_period(base, d1, d2)
-    new = [r for r in rows if r["guid"] not in store.done]
-    log(f"{court} {bg(d1)}-{bg(d2)}: с файл {len(rows)}, нови {len(new)}")
-    REPORT.setdefault(court, [0, 0])
-    REPORT[court][0] += len(rows)
-    REPORT[court][1] += len(new)
+    flt = load_filters()
+    keep = [r for r in rows if r["case_kind"] not in flt["skip_case_kinds"]
+            and r["act_kind"] not in flt["skip_act_kinds"]]
+    kept = {id(r) for r in keep}
+    skipped = [r for r in rows if id(r) not in kept]
+    if skipped:
+        note_skipped(court, skipped)
+    new = [r for r in keep if r["guid"] not in store.done]
+    log(f"{court} {bg(d1)}-{bg(d2)}: с файл {len(rows)}, нови {len(new)}"
+        + (f", пропуснати по филтър {len(skipped)}" if skipped else ""))
     missed = []
     for r in new:
         if time_left() < 300 or STOP:
@@ -479,35 +551,9 @@ def reset_old(c):
         log(f"{c}: старите данни са с грешно извлечен текст - изтрити, започва отначало")
 
 
-def write_report():
-    """reports/<дата>.tsv: всеки съд - редове с файл за 4 седмици и нови. Връща съдилищата, до които не се стигна или със списък с отказ."""
-    fails = set()
-    fp = STATE / "failed.txt"
-    if fp.exists():
-        bases = {b: c for c, b in COURTS.items()}
-        for line in fp.read_text(encoding="utf-8").splitlines():
-            b = line.split("\t")[0]
-            if b in bases:
-                fails.add(bases[b])
-        fp.unlink()                      # за дневното - само отказите от това пускане
-    rep = ROOT / "reports"
-    rep.mkdir(exist_ok=True)
-    lines = ["съд\tс файл (4 седм.)\tнови\tбележка"]
-    missing = []
-    for c in COURTS:
-        rows, new = REPORT.get(c, ("", ""))
-        note = "ОТКАЗ на списък" if c in fails else ("не стигна времето" if c not in REPORT else "")
-        if note:
-            missing.append(c)
-        lines.append(f"{c}\t{rows}\t{new}\t{note}")
-    (rep / f"{dt.date.today().isoformat()}.tsv").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    zero = [c for c in COURTS if REPORT.get(c, [1])[0] == 0]
-    log(f"Отчет: {len(REPORT)}/{len(COURTS)} съдилища, нови общо {sum(v[1] for v in REPORT.values())}; "
-        f"без нито един акт за 4 седмици: {', '.join(zero) or 'няма'}")
-    return missing
-
-
 def main():
+    (ROOT / "pid.txt").write_text(str(os.getpid()))
+    threading.Thread(target=_watchdog, daemon=True).start()
     for c in COURTS:
         reset_old(c)
     for c in COURTS:
@@ -515,21 +561,13 @@ def main():
         STORES[c] = Store(c)
 
     # 1) нови актове: последните седмици, ако обхождането назад е приключило
-    #    първо последната седмица за всички съдилища, после предишната и т.н. - ако времето не стигне, остават най-старите
-    end = dt.date.today()
-    failed = set()
-    for w in range(UPDATE_WEEKS):
-        if time_left() <= 300 or STOP:
-            break
-        d2 = end - dt.timedelta(days=7 * w)
-        for c, base in COURTS.items():
-            if c in failed or not STATES[c].get("backfill_done"):
-                continue
-            if time_left() <= 300 or STOP:
-                break
-            if not process_week(c, base, STORES[c], d2 - dt.timedelta(days=6), d2):
-                failed.add(c)
-        log(f"седмица {w + 1}/{UPDATE_WEEKS} ({d2 - dt.timedelta(days=6)} - {d2}) - минати всички съдилища")
+    for c, base in COURTS.items():
+        if STATES[c].get("backfill_done"):
+            end = dt.date.today()
+            for w in range(UPDATE_WEEKS):
+                d2 = end - dt.timedelta(days=7 * w)
+                if not process_week(c, base, STORES[c], d2 - dt.timedelta(days=6), d2):
+                    break
 
     # 2) обхождане назад, редувайки съдилищата по седмица
     active = [c for c in COURTS if not STATES[c].get("backfill_done")]
@@ -550,13 +588,9 @@ def main():
                 break
 
     save_all_states()
-    failed_now = write_report()
     git_commit(f"Архив: {RUN_ID}" + (f" (паузи {PAUSED_MIN} мин)" if PAUSED_MIN else ""))
     for c, st in STATES.items():
         log(f"{c}: следваща седмица назад до {st['cursor']}, свалени общо {len(STORES[c].done)}")
-    if failed_now:
-        log(f"ВНИМАНИЕ: {len(failed_now)} съдилища без обходен списък: {', '.join(failed_now)} - пускането се отбелязва като неуспешно")
-        return 1
     if PAUSED_MIN:
         log(f"ВНИМАНИЕ: сървърът отказваше, паузи общо {PAUSED_MIN} мин - пускането се отбелязва като неуспешно")
         return 1

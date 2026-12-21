@@ -1,0 +1,52 @@
+name: Novi aktove - vtori pazach
+
+# Вторият пазач (21.12.2026): на всеки 10 мин проверява, че пазачът (keeper.yml) е жив; ако не е - го пуска.
+# Тече ~5 ч 40 мин и пуска свой заместник. Пазачът също вдига този, ако спре.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 * * * *"
+
+permissions:
+  actions: write
+
+concurrency:
+  group: watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - name: Има ли вече втори пазач?
+        id: g
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/watch.yml/runs?status=in_progress&per_page=20" \
+               --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID)] | length")
+          if [ "${n:-0}" -gt 0 ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; else echo "skip=false" >> "$GITHUB_OUTPUT"; fi
+      - name: Пазене
+        if: steps.g.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          end=$(( $(date +%s) + 340*60 ))
+          while [ $(date +%s) -lt $end ]; do
+            k=0
+            for s in in_progress queued pending waiting; do
+              c=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/keeper.yml/runs?status=$s&per_page=20" --jq '.workflow_runs | length' 2>/dev/null || echo 1)
+              k=$((k + ${c:-1}))
+            done
+            if [ "$k" -eq 0 ]; then
+              echo "$(date -u +%FT%TZ) пазачът не е жив - пускам го"
+              gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/keeper.yml/dispatches" -f ref=main || true
+            fi
+            sleep 600
+          done
+      - name: Заместник
+        if: always() && steps.g.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/watch.yml/dispatches" -f ref=main

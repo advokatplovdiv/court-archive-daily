@@ -1,0 +1,64 @@
+name: Novi aktove - pazach
+
+# Резервата за новите актове (21.12.2026). Тече ~5 ч 40 мин, накрая пуска заместник (стъпката е винаги).
+# Вторият пазач (watch.yml) го вдига до 10 мин, ако спре. Разписанието е само ако и двата са спрели.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "11 * * * *"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: keeper
+  cancel-in-progress: false
+
+jobs:
+  keeper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - name: Има ли вече пазач?
+        id: g
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/keeper.yml/runs?status=in_progress&per_page=20" \
+               --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID)] | length")
+          echo "други пазачи: $n"
+          if [ "${n:-0}" -gt 0 ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; else echo "skip=false" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.g.outputs.skip != 'true'
+        with:
+          ref: main
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        if: steps.g.outputs.skip != 'true'
+        with:
+          python-version: "3.12"
+      - name: Инструменти
+        if: steps.g.outputs.skip != 'true'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils antiword
+          pip install -q requests beautifulsoup4 striprtf pypdf
+      - name: Пазач
+        if: steps.g.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MAIL_FROM: ${{ secrets.MAIL_FROM }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          KEEPER_MIN: "340"
+          PAUSE: "1.0"
+          VAS_PAUSE: "3.0"
+        run: |
+          git config user.name "archive-bot"
+          git config user.email "archive-bot@users.noreply.github.com"
+          python keeper.py
+      - name: Заместник
+        if: always() && steps.g.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/keeper.yml/dispatches" -f ref=main
