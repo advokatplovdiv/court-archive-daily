@@ -148,6 +148,8 @@ class Store:
 
 
 def push_safe(msg):
+    if os.environ.get("NO_GIT"):        # лаптопът: без git
+        return
     subprocess.run(["git", "add", "-A", "data/cjeu", "state"], cwd=ROOT)
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode == 0:
         return
@@ -163,7 +165,7 @@ def push_safe(msg):
 def load_state():
     if STATE_FILE.exists():
         return json.loads(STATE_FILE.read_text())
-    return {"year": dt.date.today().year, "backfill_done": False}
+    return {"year": dt.date.today().year, "backfill_done": bool(os.environ.get("NEW_DAYS"))}
 
 
 def save_state(st):
@@ -177,6 +179,9 @@ def process_year(year, store, st):
     if acts is None:
         return False
     new = [a for a in acts if a["celex"] not in store.done]
+    if os.environ.get("NEW_DAYS"):     # лаптопът: само актовете от последните NEW_DAYS дни
+        since = (dt.date.today() - dt.timedelta(days=int(os.environ["NEW_DAYS"]))).isoformat()
+        new = [a for a in new if a["act_date"] >= since]
     log(f"cjeu {year}: документи {len(acts)}, нови {len(new)}")
     for a in sorted(new, key=lambda x: x["act_date"], reverse=True):
         if time_left() < 300:

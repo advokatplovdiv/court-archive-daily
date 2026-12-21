@@ -188,14 +188,15 @@ def run_cjeu():
     script = ROOT / "cjeu.py"
     if not script.exists():
         return False, 0, 0, "няма cjeu.py"
-    p = subprocess.run([sys.executable, str(script)], cwd=str(ROOT), env=dict(os.environ, MAX_MINUTES="30"),
+    p = subprocess.run([sys.executable, str(script)], cwd=str(ROOT), env=dict(os.environ, MAX_MINUTES="30",
+                       **({"NO_GIT": "1", "NEW_DAYS": str(DAYS)} if MODE == "laptop" else {})),
                        capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=40 * 60)
     out = p.stdout + p.stderr
     m = re.findall(r"нови\s+(\d+)", out)
     return p.returncode == 0, 0, int(m[-1]) if m else 0, ("" if p.returncode == 0 else out.strip()[-200:])
 
 
-EXTRA = {"laptop": ["vks", "vas"], "github": ["vas", "cjeu"]}[MODE]
+EXTRA = {"laptop": ["vks", "vas", "cjeu"], "github": ["vas", "cjeu"]}[MODE]
 
 
 def sources():
