@@ -38,7 +38,12 @@
   "adms_razgrad",
   "os_gabrovo",
   "adms_gabrovo",
-  "os_lovech"
+  "os_lovech",
+  "adms_lovech",
+  "os_vidin",
+  "adms_vidin",
+  "os_vratsa",
+  "adms_vratsa"
  ],
  "cov": {
   "rs_plovdiv": {
@@ -412,53 +417,53 @@
    "err": ""
   },
   "adms_lovech": {
-   "try": "2026-12-21T21:29:35Z",
+   "try": "2026-12-22T23:49:20Z",
    "first": "2026-12-21T21:29:35Z",
    "last_ok_try": true,
-   "rows": 22,
-   "new": 0,
-   "sec": 3,
-   "ok": "2026-12-21T21:29:35Z",
+   "rows": 15,
+   "new": 1,
+   "sec": 10,
+   "ok": "2026-12-22T23:49:20Z",
    "err": ""
   },
   "os_vidin": {
-   "try": "2026-12-21T21:29:41Z",
+   "try": "2026-12-22T23:49:34Z",
    "first": "2026-12-21T21:29:41Z",
    "last_ok_try": true,
-   "rows": 33,
-   "new": 1,
-   "sec": 6,
-   "ok": "2026-12-21T21:29:41Z",
+   "rows": 31,
+   "new": 5,
+   "sec": 13,
+   "ok": "2026-12-22T23:49:34Z",
    "err": ""
   },
   "adms_vidin": {
-   "try": "2026-12-21T21:29:45Z",
+   "try": "2026-12-22T23:49:57Z",
    "first": "2026-12-21T21:29:45Z",
    "last_ok_try": true,
-   "rows": 28,
-   "new": 0,
-   "sec": 4,
-   "ok": "2026-12-21T21:29:45Z",
+   "rows": 22,
+   "new": 3,
+   "sec": 22,
+   "ok": "2026-12-22T23:49:57Z",
    "err": ""
   },
   "os_vratsa": {
-   "try": "2026-12-21T21:30:06Z",
+   "try": "2026-12-22T23:50:13Z",
    "first": "2026-12-21T21:30:06Z",
    "last_ok_try": true,
-   "rows": 44,
-   "new": 8,
-   "sec": 20,
-   "ok": "2026-12-21T21:30:06Z",
+   "rows": 54,
+   "new": 5,
+   "sec": 16,
+   "ok": "2026-12-22T23:50:13Z",
    "err": ""
   },
   "adms_vratsa": {
-   "try": "2026-12-21T21:30:10Z",
+   "try": "2026-12-22T23:50:28Z",
    "first": "2026-12-21T21:30:10Z",
    "last_ok_try": true,
-   "rows": 20,
-   "new": 0,
-   "sec": 3,
-   "ok": "2026-12-21T21:30:10Z",
+   "rows": 18,
+   "new": 5,
+   "sec": 15,
+   "ok": "2026-12-22T23:50:28Z",
    "err": ""
   },
   "os_sliven": {
@@ -1996,7 +2001,12 @@
    "adms_razgrad": 4,
    "os_gabrovo": 4,
    "adms_gabrovo": 8,
-   "os_lovech": 4
+   "os_lovech": 4,
+   "adms_lovech": 1,
+   "os_vidin": 5,
+   "adms_vidin": 3,
+   "os_vratsa": 5,
+   "adms_vratsa": 5
   }
  },
  "report_shown": null,
