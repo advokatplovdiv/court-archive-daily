@@ -131,7 +131,13 @@
   "rs_berkovitsa",
   "rs_lom",
   "rs_vidin",
-  "rs_belogradchik"
+  "rs_belogradchik",
+  "rs_kula",
+  "os_varna",
+  "rs_asenovgrad",
+  "rs_karlovo",
+  "rs_parvomay",
+  "rs_pazardzhik"
  ],
  "cov": {
   "rs_plovdiv": {
@@ -1435,63 +1441,63 @@
    "err": ""
   },
   "rs_kula": {
-   "try": "2026-12-21T21:45:42Z",
+   "try": "2026-12-23T00:19:17Z",
    "first": "2026-12-21T21:45:42Z",
    "last_ok_try": true,
-   "rows": 88,
-   "new": 6,
-   "sec": 14,
-   "ok": "2026-12-21T21:45:42Z",
+   "rows": 72,
+   "new": 1,
+   "sec": 6,
+   "ok": "2026-12-23T00:19:17Z",
    "err": ""
   },
   "os_varna": {
-   "try": "2026-12-21T21:46:39Z",
+   "try": "2026-12-23T00:20:55Z",
    "first": "2026-12-21T21:46:39Z",
    "last_ok_try": true,
-   "rows": 1064,
-   "new": 33,
-   "sec": 56,
-   "ok": "2026-12-21T21:46:39Z",
+   "rows": 947,
+   "new": 58,
+   "sec": 98,
+   "ok": "2026-12-23T00:20:55Z",
    "err": ""
   },
   "rs_asenovgrad": {
-   "try": "2026-12-21T21:46:49Z",
+   "try": "2026-12-23T00:21:11Z",
    "first": "2026-12-21T21:46:49Z",
    "last_ok_try": true,
-   "rows": 58,
-   "new": 3,
-   "sec": 10,
-   "ok": "2026-12-21T21:46:49Z",
+   "rows": 50,
+   "new": 7,
+   "sec": 15,
+   "ok": "2026-12-23T00:21:11Z",
    "err": ""
   },
   "rs_karlovo": {
-   "try": "2026-12-21T21:46:57Z",
+   "try": "2026-12-23T00:21:47Z",
    "first": "2026-12-21T21:46:57Z",
    "last_ok_try": true,
-   "rows": 68,
-   "new": 2,
-   "sec": 7,
-   "ok": "2026-12-21T21:46:57Z",
+   "rows": 79,
+   "new": 18,
+   "sec": 36,
+   "ok": "2026-12-23T00:21:47Z",
    "err": ""
   },
   "rs_parvomay": {
-   "try": "2026-12-21T21:47:01Z",
+   "try": "2026-12-23T00:21:54Z",
    "first": "2026-12-21T21:47:01Z",
    "last_ok_try": true,
-   "rows": 12,
-   "new": 0,
-   "sec": 3,
-   "ok": "2026-12-21T21:47:01Z",
+   "rows": 10,
+   "new": 2,
+   "sec": 7,
+   "ok": "2026-12-23T00:21:54Z",
    "err": ""
   },
   "rs_pazardzhik": {
-   "try": "2026-12-21T21:47:44Z",
+   "try": "2026-12-23T00:23:33Z",
    "first": "2026-12-21T21:47:44Z",
    "last_ok_try": true,
-   "rows": 175,
-   "new": 22,
-   "sec": 43,
-   "ok": "2026-12-21T21:47:44Z",
+   "rows": 215,
+   "new": 55,
+   "sec": 98,
+   "ok": "2026-12-23T00:23:33Z",
    "err": ""
   },
   "rs_velingrad": {
@@ -2182,7 +2188,13 @@
    "rs_berkovitsa": 0,
    "rs_lom": 28,
    "rs_vidin": 35,
-   "rs_belogradchik": 1
+   "rs_belogradchik": 1,
+   "rs_kula": 1,
+   "os_varna": 58,
+   "rs_asenovgrad": 7,
+   "rs_karlovo": 18,
+   "rs_parvomay": 2,
+   "rs_pazardzhik": 55
   }
  },
  "report_shown": null,
