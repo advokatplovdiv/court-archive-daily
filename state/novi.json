@@ -129,7 +129,9 @@
   "rs_oryahovo",
   "rs_montana",
   "rs_berkovitsa",
-  "rs_lom"
+  "rs_lom",
+  "rs_vidin",
+  "rs_belogradchik"
  ],
  "cov": {
   "rs_plovdiv": {
@@ -1413,23 +1415,23 @@
    "err": ""
   },
   "rs_vidin": {
-   "try": "2026-12-21T21:45:23Z",
+   "try": "2026-12-23T00:19:04Z",
    "first": "2026-12-21T21:45:23Z",
    "last_ok_try": true,
-   "rows": 188,
-   "new": 6,
-   "sec": 15,
-   "ok": "2026-12-21T21:45:23Z",
+   "rows": 156,
+   "new": 35,
+   "sec": 61,
+   "ok": "2026-12-23T00:19:04Z",
    "err": ""
   },
   "rs_belogradchik": {
-   "try": "2026-12-21T21:45:27Z",
+   "try": "2026-12-23T00:19:10Z",
    "first": "2026-12-21T21:45:27Z",
    "last_ok_try": true,
-   "rows": 10,
-   "new": 0,
-   "sec": 4,
-   "ok": "2026-12-21T21:45:27Z",
+   "rows": 7,
+   "new": 1,
+   "sec": 5,
+   "ok": "2026-12-23T00:19:10Z",
    "err": ""
   },
   "rs_kula": {
@@ -2178,7 +2180,9 @@
    "rs_oryahovo": 1,
    "rs_montana": 12,
    "rs_berkovitsa": 0,
-   "rs_lom": 28
+   "rs_lom": 28,
+   "rs_vidin": 35,
+   "rs_belogradchik": 1
   }
  },
  "report_shown": null,
