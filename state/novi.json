@@ -66,7 +66,12 @@
   "rs_kazanlak",
   "rs_radnevo",
   "rs_chirpan",
-  "rs_galabovo"
+  "rs_galabovo",
+  "rs_haskovo",
+  "rs_dimitrovgrad",
+  "rs_svilengrad",
+  "rs_harmanli",
+  "rs_vtarnovo"
  ],
  "cov": {
   "rs_plovdiv": {
@@ -720,53 +725,53 @@
    "err": ""
   },
   "rs_haskovo": {
-   "try": "2026-12-21T21:33:53Z",
+   "try": "2026-12-22T23:59:33Z",
    "first": "2026-12-21T21:33:53Z",
    "last_ok_try": true,
-   "rows": 48,
-   "new": 5,
-   "sec": 14,
-   "ok": "2026-12-21T21:33:53Z",
+   "rows": 49,
+   "new": 9,
+   "sec": 27,
+   "ok": "2026-12-22T23:59:33Z",
    "err": ""
   },
   "rs_dimitrovgrad": {
-   "try": "2026-12-21T21:34:12Z",
+   "try": "2026-12-22T23:59:54Z",
    "first": "2026-12-21T21:34:12Z",
    "last_ok_try": true,
-   "rows": 29,
-   "new": 6,
-   "sec": 19,
-   "ok": "2026-12-21T21:34:12Z",
+   "rows": 25,
+   "new": 5,
+   "sec": 20,
+   "ok": "2026-12-22T23:59:54Z",
    "err": ""
   },
   "rs_svilengrad": {
-   "try": "2026-12-21T21:34:20Z",
+   "try": "2026-12-23T00:00:06Z",
    "first": "2026-12-21T21:34:20Z",
    "last_ok_try": true,
-   "rows": 46,
-   "new": 2,
-   "sec": 7,
-   "ok": "2026-12-21T21:34:20Z",
+   "rows": 42,
+   "new": 1,
+   "sec": 12,
+   "ok": "2026-12-23T00:00:06Z",
    "err": ""
   },
   "rs_harmanli": {
-   "try": "2026-12-21T21:34:27Z",
+   "try": "2026-12-23T00:00:30Z",
    "first": "2026-12-21T21:34:27Z",
    "last_ok_try": true,
-   "rows": 37,
-   "new": 2,
-   "sec": 7,
-   "ok": "2026-12-21T21:34:27Z",
+   "rows": 41,
+   "new": 7,
+   "sec": 24,
+   "ok": "2026-12-23T00:00:30Z",
    "err": ""
   },
   "rs_vtarnovo": {
-   "try": "2026-12-21T21:34:42Z",
+   "try": "2026-12-23T00:02:08Z",
    "first": "2026-12-21T21:34:42Z",
    "last_ok_try": true,
-   "rows": 196,
-   "new": 6,
-   "sec": 15,
-   "ok": "2026-12-21T21:34:42Z",
+   "rows": 203,
+   "new": 49,
+   "sec": 97,
+   "ok": "2026-12-23T00:02:08Z",
    "err": ""
   },
   "rs_goryahovitsa": {
@@ -2052,7 +2057,12 @@
    "rs_kazanlak": 7,
    "rs_radnevo": 10,
    "rs_chirpan": 1,
-   "rs_galabovo": 3
+   "rs_galabovo": 3,
+   "rs_haskovo": 9,
+   "rs_dimitrovgrad": 5,
+   "rs_svilengrad": 1,
+   "rs_harmanli": 7,
+   "rs_vtarnovo": 49
   }
  },
  "report_shown": null,
