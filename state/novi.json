@@ -55,7 +55,8 @@
   "os_kyustendil",
   "adms_kyustendil",
   "os_pernik",
-  "adms_pernik"
+  "adms_pernik",
+  "adms_plovdiv"
  ],
  "cov": {
   "rs_plovdiv": {
@@ -599,13 +600,13 @@
    "err": ""
   },
   "adms_plovdiv": {
-   "try": "2026-12-22T23:54:33Z",
+   "try": "2026-12-24T01:22:42Z",
    "first": "2026-12-21T21:31:47Z",
    "last_ok_try": true,
-   "rows": 752,
-   "new": 65,
-   "sec": 85,
-   "ok": "2026-12-22T23:54:33Z",
+   "rows": 748,
+   "new": 111,
+   "sec": 168,
+   "ok": "2026-12-24T01:22:42Z",
    "err": ""
   },
   "os_plovdiv": {
@@ -2206,7 +2207,8 @@
    "os_kyustendil": 1,
    "adms_kyustendil": 16,
    "os_pernik": 24,
-   "adms_pernik": 7
+   "adms_pernik": 7,
+   "adms_plovdiv": 111
   }
  },
  "report_shown": null,
