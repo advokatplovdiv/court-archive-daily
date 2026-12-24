@@ -19,7 +19,9 @@
   "adms_burgas",
   "os_pazardzhik",
   "adms_pazardzhik",
-  "os_pleven"
+  "os_pleven",
+  "adms_pleven",
+  "srs"
  ],
  "cov": {
   "rs_plovdiv": {
@@ -203,23 +205,23 @@
    "err": ""
   },
   "adms_pleven": {
-   "try": "2026-12-22T23:39:40Z",
+   "try": "2026-12-24T01:03:39Z",
    "first": "2026-12-21T21:21:18Z",
    "last_ok_try": true,
-   "rows": 205,
-   "new": 20,
-   "sec": 32,
-   "ok": "2026-12-22T23:39:40Z",
+   "rows": 219,
+   "new": 27,
+   "sec": 43,
+   "ok": "2026-12-24T01:03:39Z",
    "err": ""
   },
   "srs": {
-   "try": "2026-12-22T23:45:23Z",
+   "try": "2026-12-24T01:10:39Z",
    "first": "2026-12-21T21:27:20Z",
    "last_ok_try": true,
-   "rows": 5202,
-   "new": 244,
-   "sec": 342,
-   "ok": "2026-12-22T23:45:23Z",
+   "rows": 4574,
+   "new": 236,
+   "sec": 420,
+   "ok": "2026-12-24T01:10:39Z",
    "err": ""
   },
   "os_haskovo": {
@@ -2134,7 +2136,9 @@
    "adms_burgas": 49,
    "os_pazardzhik": 0,
    "adms_pazardzhik": 25,
-   "os_pleven": 27
+   "os_pleven": 27,
+   "adms_pleven": 27,
+   "srs": 236
   }
  },
  "report_shown": null,
