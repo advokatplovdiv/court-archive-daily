@@ -174,7 +174,8 @@
   "rs_breznik",
   "rs_radomir",
   "rs_tran",
-  "vas"
+  "vas",
+  "cjeu"
  ],
  "cov": {
   "rs_plovdiv": {
@@ -1908,13 +1909,13 @@
    "err": ""
   },
   "cjeu": {
-   "try": "2026-12-23T00:48:49Z",
+   "try": "2026-12-24T02:09:43Z",
    "first": "2026-12-21T23:25:00Z",
    "last_ok_try": true,
    "rows": 0,
    "new": 95,
-   "sec": 611,
-   "ok": "2026-12-23T00:48:49Z",
+   "sec": 577,
+   "ok": "2026-12-24T02:09:43Z",
    "err": ""
   }
  },
@@ -2444,7 +2445,8 @@
    "rs_breznik": 0,
    "rs_radomir": 0,
    "rs_tran": 0,
-   "vas": 83
+   "vas": 83,
+   "cjeu": 95
   }
  },
  "report_shown": null,
