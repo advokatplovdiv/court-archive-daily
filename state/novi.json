@@ -129,7 +129,11 @@
   "rs_oryahovo",
   "rs_montana",
   "rs_berkovitsa",
-  "rs_lom"
+  "rs_lom",
+  "rs_vidin",
+  "rs_belogradchik",
+  "rs_kula",
+  "os_varna"
  ],
  "cov": {
   "rs_plovdiv": {
@@ -1413,43 +1417,43 @@
    "err": ""
   },
   "rs_vidin": {
-   "try": "2026-12-23T00:19:04Z",
+   "try": "2026-12-24T01:42:04Z",
    "first": "2026-12-21T21:45:23Z",
    "last_ok_try": true,
-   "rows": 156,
-   "new": 35,
-   "sec": 61,
-   "ok": "2026-12-23T00:19:04Z",
+   "rows": 159,
+   "new": 15,
+   "sec": 29,
+   "ok": "2026-12-24T01:42:04Z",
    "err": ""
   },
   "rs_belogradchik": {
-   "try": "2026-12-23T00:19:10Z",
+   "try": "2026-12-24T01:42:11Z",
    "first": "2026-12-21T21:45:27Z",
    "last_ok_try": true,
-   "rows": 7,
+   "rows": 6,
    "new": 1,
-   "sec": 5,
-   "ok": "2026-12-23T00:19:10Z",
+   "sec": 6,
+   "ok": "2026-12-24T01:42:11Z",
    "err": ""
   },
   "rs_kula": {
-   "try": "2026-12-23T00:19:17Z",
+   "try": "2026-12-24T01:42:24Z",
    "first": "2026-12-21T21:45:42Z",
    "last_ok_try": true,
-   "rows": 72,
-   "new": 1,
-   "sec": 6,
-   "ok": "2026-12-23T00:19:17Z",
+   "rows": 58,
+   "new": 5,
+   "sec": 13,
+   "ok": "2026-12-24T01:42:24Z",
    "err": ""
   },
   "os_varna": {
-   "try": "2026-12-23T00:20:55Z",
+   "try": "2026-12-24T01:43:50Z",
    "first": "2026-12-21T21:46:39Z",
    "last_ok_try": true,
-   "rows": 947,
-   "new": 58,
-   "sec": 98,
-   "ok": "2026-12-23T00:20:55Z",
+   "rows": 891,
+   "new": 46,
+   "sec": 85,
+   "ok": "2026-12-24T01:43:50Z",
    "err": ""
   },
   "rs_asenovgrad": {
@@ -2354,7 +2358,11 @@
    "rs_oryahovo": 0,
    "rs_montana": 6,
    "rs_berkovitsa": 1,
-   "rs_lom": 12
+   "rs_lom": 12,
+   "rs_vidin": 15,
+   "rs_belogradchik": 1,
+   "rs_kula": 5,
+   "os_varna": 46
   }
  },
  "report_shown": null,
