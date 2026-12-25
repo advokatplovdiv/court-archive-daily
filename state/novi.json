@@ -123,7 +123,13 @@
   "os_burgas",
   "rs_vratsa",
   "rs_bslatina",
-  "rs_knezha"
+  "rs_knezha",
+  "rs_kozloduy",
+  "rs_mezdra",
+  "rs_oryahovo",
+  "rs_montana",
+  "rs_berkovitsa",
+  "rs_lom"
  ],
  "cov": {
   "rs_plovdiv": {
@@ -1347,63 +1353,63 @@
    "err": ""
   },
   "rs_kozloduy": {
-   "try": "2026-12-24T01:40:35Z",
+   "try": "2026-12-25T02:24:23Z",
    "first": "2026-12-21T21:44:24Z",
    "last_ok_try": true,
-   "rows": 10,
+   "rows": 9,
    "new": 0,
-   "sec": 4,
-   "ok": "2026-12-24T01:40:35Z",
+   "sec": 3,
+   "ok": "2026-12-25T02:24:23Z",
    "err": ""
   },
   "rs_mezdra": {
-   "try": "2026-12-24T01:40:43Z",
+   "try": "2026-12-25T02:24:27Z",
    "first": "2026-12-21T21:44:28Z",
    "last_ok_try": true,
-   "rows": 11,
-   "new": 2,
-   "sec": 7,
-   "ok": "2026-12-24T01:40:43Z",
+   "rows": 7,
+   "new": 0,
+   "sec": 3,
+   "ok": "2026-12-25T02:24:27Z",
    "err": ""
   },
   "rs_oryahovo": {
-   "try": "2026-12-24T01:40:47Z",
+   "try": "2026-12-25T02:24:31Z",
    "first": "2026-12-21T21:44:32Z",
    "last_ok_try": true,
-   "rows": 4,
+   "rows": 3,
    "new": 0,
-   "sec": 3,
-   "ok": "2026-12-24T01:40:47Z",
+   "sec": 4,
+   "ok": "2026-12-25T02:24:31Z",
    "err": ""
   },
   "rs_montana": {
-   "try": "2026-12-24T01:41:03Z",
+   "try": "2026-12-25T02:24:35Z",
    "first": "2026-12-21T21:44:39Z",
    "last_ok_try": true,
-   "rows": 39,
-   "new": 6,
-   "sec": 16,
-   "ok": "2026-12-24T01:41:03Z",
+   "rows": 36,
+   "new": 0,
+   "sec": 3,
+   "ok": "2026-12-25T02:24:35Z",
    "err": ""
   },
   "rs_berkovitsa": {
-   "try": "2026-12-24T01:41:09Z",
+   "try": "2026-12-25T02:24:39Z",
    "first": "2026-12-21T21:44:45Z",
    "last_ok_try": true,
-   "rows": 26,
-   "new": 1,
-   "sec": 5,
-   "ok": "2026-12-24T01:41:09Z",
+   "rows": 24,
+   "new": 0,
+   "sec": 3,
+   "ok": "2026-12-25T02:24:39Z",
    "err": ""
   },
   "rs_lom": {
-   "try": "2026-12-24T01:41:35Z",
+   "try": "2026-12-25T02:24:43Z",
    "first": "2026-12-21T21:45:07Z",
    "last_ok_try": true,
-   "rows": 85,
-   "new": 12,
-   "sec": 25,
-   "ok": "2026-12-24T01:41:35Z",
+   "rows": 66,
+   "new": 0,
+   "sec": 3,
+   "ok": "2026-12-25T02:24:43Z",
    "err": ""
   },
   "rs_vidin": {
@@ -2518,7 +2524,13 @@
    "os_burgas": 0,
    "rs_vratsa": 3,
    "rs_bslatina": 0,
-   "rs_knezha": 0
+   "rs_knezha": 0,
+   "rs_kozloduy": 0,
+   "rs_mezdra": 0,
+   "rs_oryahovo": 0,
+   "rs_montana": 0,
+   "rs_berkovitsa": 0,
+   "rs_lom": 0
   }
  },
  "report_shown": null,
