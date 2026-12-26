@@ -131,7 +131,10 @@
   "rs_berkovitsa",
   "rs_lom",
   "rs_vidin",
-  "rs_belogradchik"
+  "rs_belogradchik",
+  "rs_kula",
+  "os_varna",
+  "rs_asenovgrad"
  ],
  "cov": {
   "rs_plovdiv": {
@@ -1435,33 +1438,33 @@
    "err": ""
   },
   "rs_kula": {
-   "try": "2026-12-25T02:25:00Z",
+   "try": "2026-12-26T03:00:09Z",
    "first": "2026-12-21T21:45:42Z",
    "last_ok_try": true,
-   "rows": 69,
+   "rows": 73,
    "new": 0,
    "sec": 4,
-   "ok": "2026-12-25T02:25:00Z",
+   "ok": "2026-12-26T03:00:09Z",
    "err": ""
   },
   "os_varna": {
-   "try": "2026-12-25T02:25:05Z",
+   "try": "2026-12-26T03:00:14Z",
    "first": "2026-12-21T21:46:39Z",
    "last_ok_try": true,
-   "rows": 749,
+   "rows": 867,
    "new": 0,
    "sec": 4,
-   "ok": "2026-12-25T02:25:05Z",
+   "ok": "2026-12-26T03:00:14Z",
    "err": ""
   },
   "rs_asenovgrad": {
-   "try": "2026-12-25T02:25:09Z",
+   "try": "2026-12-26T03:00:19Z",
    "first": "2026-12-21T21:46:49Z",
    "last_ok_try": true,
-   "rows": 42,
+   "rows": 47,
    "new": 0,
-   "sec": 3,
-   "ok": "2026-12-25T02:25:09Z",
+   "sec": 4,
+   "ok": "2026-12-26T03:00:19Z",
    "err": ""
   },
   "rs_karlovo": {
@@ -2710,7 +2713,10 @@
    "rs_berkovitsa": 0,
    "rs_lom": 0,
    "rs_vidin": 0,
-   "rs_belogradchik": 0
+   "rs_belogradchik": 0,
+   "rs_kula": 0,
+   "os_varna": 0,
+   "rs_asenovgrad": 0
   }
  },
  "report_shown": null,
