@@ -139,7 +139,13 @@
   "rs_parvomay",
   "rs_pazardzhik",
   "rs_velingrad",
-  "rs_panagyurishte"
+  "rs_panagyurishte",
+  "rs_peshtera",
+  "as_sofia",
+  "rs_ruse",
+  "rs_byala",
+  "rs_pleven",
+  "rs_levski"
  ],
  "cov": {
   "rs_plovdiv": {
@@ -1523,63 +1529,63 @@
    "err": ""
   },
   "rs_peshtera": {
-   "try": "2026-12-28T04:05:29Z",
+   "try": "2026-12-29T04:37:49Z",
    "first": "2026-12-21T21:48:02Z",
    "last_ok_try": true,
-   "rows": 49,
+   "rows": 41,
    "new": 0,
    "sec": 3,
-   "ok": "2026-12-28T04:05:29Z",
+   "ok": "2026-12-29T04:37:49Z",
    "err": ""
   },
   "as_sofia": {
-   "try": "2026-12-28T04:05:34Z",
+   "try": "2026-12-29T04:37:53Z",
    "first": "2026-12-21T21:48:30Z",
    "last_ok_try": true,
-   "rows": 124,
+   "rows": 81,
    "new": 0,
-   "sec": 4,
-   "ok": "2026-12-28T04:05:34Z",
+   "sec": 3,
+   "ok": "2026-12-29T04:37:53Z",
    "err": ""
   },
   "rs_ruse": {
-   "try": "2026-12-28T04:05:40Z",
+   "try": "2026-12-29T04:37:57Z",
    "first": "2026-12-21T21:48:43Z",
    "last_ok_try": true,
-   "rows": 48,
+   "rows": 40,
    "new": 0,
    "sec": 4,
-   "ok": "2026-12-28T04:05:40Z",
+   "ok": "2026-12-29T04:37:57Z",
    "err": ""
   },
   "rs_byala": {
-   "try": "2026-12-28T04:05:44Z",
+   "try": "2026-12-29T04:38:01Z",
    "first": "2026-12-21T21:48:49Z",
    "last_ok_try": true,
-   "rows": 18,
+   "rows": 12,
    "new": 0,
    "sec": 3,
-   "ok": "2026-12-28T04:05:44Z",
+   "ok": "2026-12-29T04:38:01Z",
    "err": ""
   },
   "rs_pleven": {
-   "try": "2026-12-28T04:05:48Z",
+   "try": "2026-12-29T04:38:06Z",
    "first": "2026-12-21T21:49:23Z",
    "last_ok_try": true,
-   "rows": 109,
+   "rows": 89,
    "new": 0,
    "sec": 4,
-   "ok": "2026-12-28T04:05:48Z",
+   "ok": "2026-12-29T04:38:06Z",
    "err": ""
   },
   "rs_levski": {
-   "try": "2026-12-28T04:05:52Z",
+   "try": "2026-12-29T04:38:09Z",
    "first": "2026-12-21T21:49:27Z",
    "last_ok_try": true,
-   "rows": 22,
+   "rows": 17,
    "new": 0,
    "sec": 3,
-   "ok": "2026-12-28T04:05:52Z",
+   "ok": "2026-12-29T04:38:09Z",
    "err": ""
   },
   "rs_nikopol": {
@@ -3254,7 +3260,13 @@
    "rs_parvomay": 0,
    "rs_pazardzhik": 0,
    "rs_velingrad": 0,
-   "rs_panagyurishte": 0
+   "rs_panagyurishte": 0,
+   "rs_peshtera": 0,
+   "as_sofia": 0,
+   "rs_ruse": 0,
+   "rs_byala": 0,
+   "rs_pleven": 0,
+   "rs_levski": 0
   }
  },
  "report_shown": null,
