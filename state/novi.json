@@ -83,7 +83,12 @@
   "rs_sliven",
   "rs_kotel",
   "rs_nzagora",
-  "rs_yambol"
+  "rs_yambol",
+  "rs_elhovo",
+  "rs_topolovgrad",
+  "rs_shumen",
+  "rs_vpreslav",
+  "rs_npazar"
  ],
  "cov": {
   "rs_plovdiv": {
@@ -907,53 +912,53 @@
    "err": ""
   },
   "rs_elhovo": {
-   "try": "2026-12-29T04:33:52Z",
+   "try": "2026-12-30T05:21:42Z",
    "first": "2026-12-21T21:36:33Z",
    "last_ok_try": true,
-   "rows": 2,
-   "new": 0,
-   "sec": 4,
-   "ok": "2026-12-29T04:33:52Z",
+   "rows": 3,
+   "new": 1,
+   "sec": 5,
+   "ok": "2026-12-30T05:21:42Z",
    "err": ""
   },
   "rs_topolovgrad": {
-   "try": "2026-12-29T04:33:56Z",
+   "try": "2026-12-30T05:21:47Z",
    "first": "2026-12-21T21:36:37Z",
    "last_ok_try": true,
-   "rows": 0,
-   "new": 0,
-   "sec": 3,
-   "ok": "2026-12-29T04:33:56Z",
+   "rows": 1,
+   "new": 1,
+   "sec": 4,
+   "ok": "2026-12-30T05:21:47Z",
    "err": ""
   },
   "rs_shumen": {
-   "try": "2026-12-29T04:34:00Z",
+   "try": "2026-12-30T05:22:01Z",
    "first": "2026-12-21T21:36:44Z",
    "last_ok_try": true,
-   "rows": 31,
-   "new": 0,
-   "sec": 4,
-   "ok": "2026-12-29T04:34:00Z",
+   "rows": 47,
+   "new": 8,
+   "sec": 14,
+   "ok": "2026-12-30T05:22:01Z",
    "err": ""
   },
   "rs_vpreslav": {
-   "try": "2026-12-29T04:34:04Z",
+   "try": "2026-12-30T05:22:06Z",
    "first": "2026-12-21T21:36:49Z",
    "last_ok_try": true,
-   "rows": 2,
+   "rows": 3,
    "new": 0,
-   "sec": 3,
-   "ok": "2026-12-29T04:34:04Z",
+   "sec": 4,
+   "ok": "2026-12-30T05:22:06Z",
    "err": ""
   },
   "rs_npazar": {
-   "try": "2026-12-29T04:34:08Z",
+   "try": "2026-12-30T05:22:30Z",
    "first": "2026-12-21T21:36:59Z",
    "last_ok_try": true,
-   "rows": 27,
-   "new": 0,
-   "sec": 3,
-   "ok": "2026-12-29T04:34:08Z",
+   "rows": 41,
+   "new": 17,
+   "sec": 23,
+   "ok": "2026-12-30T05:22:30Z",
    "err": ""
   },
   "rs_targovishte": {
@@ -3318,7 +3323,12 @@
    "rs_sliven": 2,
    "rs_kotel": 7,
    "rs_nzagora": 2,
-   "rs_yambol": 2
+   "rs_yambol": 2,
+   "rs_elhovo": 1,
+   "rs_topolovgrad": 1,
+   "rs_shumen": 8,
+   "rs_vpreslav": 0,
+   "rs_npazar": 17
   }
  },
  "report_shown": null,
