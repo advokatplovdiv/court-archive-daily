@@ -143,7 +143,12 @@
   "rs_peshtera",
   "as_sofia",
   "rs_ruse",
-  "rs_byala"
+  "rs_byala",
+  "rs_pleven",
+  "rs_levski",
+  "rs_nikopol",
+  "rs_chbryag",
+  "rs_lovech"
  ],
  "cov": {
   "rs_plovdiv": {
@@ -1567,53 +1572,53 @@
    "err": ""
   },
   "rs_pleven": {
-   "try": "2026-12-29T04:38:06Z",
+   "try": "2026-12-30T05:31:48Z",
    "first": "2026-12-21T21:49:23Z",
    "last_ok_try": true,
-   "rows": 89,
-   "new": 0,
-   "sec": 4,
-   "ok": "2026-12-29T04:38:06Z",
+   "rows": 112,
+   "new": 22,
+   "sec": 37,
+   "ok": "2026-12-30T05:31:48Z",
    "err": ""
   },
   "rs_levski": {
-   "try": "2026-12-29T04:38:09Z",
+   "try": "2026-12-30T05:32:04Z",
    "first": "2026-12-21T21:49:27Z",
    "last_ok_try": true,
-   "rows": 17,
-   "new": 0,
-   "sec": 3,
-   "ok": "2026-12-29T04:38:09Z",
+   "rows": 21,
+   "new": 7,
+   "sec": 16,
+   "ok": "2026-12-30T05:32:04Z",
    "err": ""
   },
   "rs_nikopol": {
-   "try": "2026-12-29T04:38:19Z",
+   "try": "2026-12-30T05:32:08Z",
    "first": "2026-12-21T21:49:31Z",
    "last_ok_try": true,
    "rows": 1,
    "new": 0,
-   "sec": 7,
-   "ok": "2026-12-29T04:38:19Z",
+   "sec": 4,
+   "ok": "2026-12-30T05:32:08Z",
    "err": ""
   },
   "rs_chbryag": {
-   "try": "2026-12-29T04:38:22Z",
+   "try": "2026-12-30T05:32:21Z",
    "first": "2026-12-21T21:49:35Z",
    "last_ok_try": true,
-   "rows": 14,
-   "new": 0,
-   "sec": 3,
-   "ok": "2026-12-29T04:38:22Z",
+   "rows": 13,
+   "new": 4,
+   "sec": 12,
+   "ok": "2026-12-30T05:32:21Z",
    "err": ""
   },
   "rs_lovech": {
-   "try": "2026-12-29T04:38:27Z",
+   "try": "2026-12-30T05:32:48Z",
    "first": "2026-12-21T21:49:41Z",
    "last_ok_try": true,
-   "rows": 13,
-   "new": 0,
-   "sec": 4,
-   "ok": "2026-12-29T04:38:27Z",
+   "rows": 29,
+   "new": 14,
+   "sec": 27,
+   "ok": "2026-12-30T05:32:48Z",
    "err": ""
   },
   "rs_lukovit": {
@@ -3438,7 +3443,12 @@
    "rs_peshtera": 14,
    "as_sofia": 3,
    "rs_ruse": 8,
-   "rs_byala": 0
+   "rs_byala": 0,
+   "rs_pleven": 22,
+   "rs_levski": 7,
+   "rs_nikopol": 0,
+   "rs_chbryag": 4,
+   "rs_lovech": 14
   }
  },
  "report_shown": null,
