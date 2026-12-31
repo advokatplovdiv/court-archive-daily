@@ -67,7 +67,11 @@
   "rs_radnevo",
   "rs_chirpan",
   "rs_galabovo",
-  "rs_haskovo"
+  "rs_haskovo",
+  "rs_dimitrovgrad",
+  "rs_svilengrad",
+  "rs_harmanli",
+  "rs_vtarnovo"
  ],
  "cov": {
   "rs_plovdiv": {
@@ -731,43 +735,43 @@
    "err": ""
   },
   "rs_dimitrovgrad": {
-   "try": "2026-12-30T05:19:25Z",
+   "try": "2026-12-31T06:22:45Z",
    "first": "2026-12-21T21:34:12Z",
    "last_ok_try": true,
-   "rows": 23,
+   "rows": 22,
    "new": 2,
-   "sec": 7,
-   "ok": "2026-12-30T05:19:25Z",
+   "sec": 8,
+   "ok": "2026-12-31T06:22:45Z",
    "err": ""
   },
   "rs_svilengrad": {
-   "try": "2026-12-30T05:19:33Z",
+   "try": "2026-12-31T06:22:56Z",
    "first": "2026-12-21T21:34:20Z",
    "last_ok_try": true,
    "rows": 22,
    "new": 3,
-   "sec": 8,
-   "ok": "2026-12-30T05:19:33Z",
+   "sec": 10,
+   "ok": "2026-12-31T06:22:56Z",
    "err": ""
   },
   "rs_harmanli": {
-   "try": "2026-12-30T05:19:39Z",
+   "try": "2026-12-31T06:23:07Z",
    "first": "2026-12-21T21:34:27Z",
    "last_ok_try": true,
-   "rows": 26,
-   "new": 1,
-   "sec": 6,
-   "ok": "2026-12-30T05:19:39Z",
+   "rows": 30,
+   "new": 4,
+   "sec": 11,
+   "ok": "2026-12-31T06:23:07Z",
    "err": ""
   },
   "rs_vtarnovo": {
-   "try": "2026-12-30T05:19:46Z",
+   "try": "2026-12-31T06:23:56Z",
    "first": "2026-12-21T21:34:42Z",
    "last_ok_try": true,
-   "rows": 88,
-   "new": 2,
-   "sec": 6,
-   "ok": "2026-12-30T05:19:46Z",
+   "rows": 91,
+   "new": 27,
+   "sec": 48,
+   "ok": "2026-12-31T06:23:56Z",
    "err": ""
   },
   "rs_goryahovitsa": {
@@ -3462,7 +3466,11 @@
    "rs_radnevo": 0,
    "rs_chirpan": 4,
    "rs_galabovo": 0,
-   "rs_haskovo": 3
+   "rs_haskovo": 3,
+   "rs_dimitrovgrad": 2,
+   "rs_svilengrad": 3,
+   "rs_harmanli": 4,
+   "rs_vtarnovo": 27
   }
  },
  "report_shown": null,
