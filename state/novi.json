@@ -21,7 +21,13 @@
   "adms_pazardzhik",
   "os_pleven",
   "adms_pleven",
-  "srs"
+  "srs",
+  "os_haskovo",
+  "adms_haskovo",
+  "os_sofia",
+  "adms_sofia_o",
+  "os_ruse",
+  "adms_ruse"
  ],
  "cov": {
   "rs_plovdiv": {
@@ -225,63 +231,63 @@
    "err": ""
   },
   "os_haskovo": {
-   "try": "2026-12-30T05:12:05Z",
+   "try": "2026-12-31T06:12:23Z",
    "first": "2026-12-21T21:27:34Z",
    "last_ok_try": true,
-   "rows": 42,
+   "rows": 32,
    "new": 0,
    "sec": 3,
-   "ok": "2026-12-30T05:12:05Z",
+   "ok": "2026-12-31T06:12:23Z",
    "err": ""
   },
   "adms_haskovo": {
-   "try": "2026-12-30T05:12:23Z",
+   "try": "2026-12-31T06:13:08Z",
    "first": "2026-12-21T21:27:45Z",
    "last_ok_try": true,
-   "rows": 52,
-   "new": 10,
-   "sec": 17,
-   "ok": "2026-12-30T05:12:23Z",
+   "rows": 73,
+   "new": 26,
+   "sec": 45,
+   "ok": "2026-12-31T06:13:08Z",
    "err": ""
   },
   "os_sofia": {
-   "try": "2026-12-30T05:12:42Z",
+   "try": "2026-12-31T06:13:31Z",
    "first": "2026-12-21T21:27:58Z",
    "last_ok_try": true,
-   "rows": 35,
-   "new": 12,
-   "sec": 19,
-   "ok": "2026-12-30T05:12:42Z",
+   "rows": 39,
+   "new": 10,
+   "sec": 22,
+   "ok": "2026-12-31T06:13:31Z",
    "err": ""
   },
   "adms_sofia_o": {
-   "try": "2026-12-30T05:12:58Z",
+   "try": "2026-12-31T06:14:02Z",
    "first": "2026-12-21T21:28:11Z",
    "last_ok_try": true,
-   "rows": 132,
-   "new": 10,
-   "sec": 15,
-   "ok": "2026-12-30T05:12:58Z",
+   "rows": 140,
+   "new": 18,
+   "sec": 31,
+   "ok": "2026-12-31T06:14:02Z",
    "err": ""
   },
   "os_ruse": {
-   "try": "2026-12-30T05:13:02Z",
+   "try": "2026-12-31T06:14:14Z",
    "first": "2026-12-21T21:28:19Z",
    "last_ok_try": true,
-   "rows": 23,
-   "new": 0,
-   "sec": 4,
-   "ok": "2026-12-30T05:13:02Z",
+   "rows": 26,
+   "new": 5,
+   "sec": 12,
+   "ok": "2026-12-31T06:14:14Z",
    "err": ""
   },
   "adms_ruse": {
-   "try": "2026-12-30T05:13:20Z",
+   "try": "2026-12-31T06:14:40Z",
    "first": "2026-12-21T21:28:23Z",
    "last_ok_try": true,
-   "rows": 54,
-   "new": 11,
-   "sec": 18,
-   "ok": "2026-12-30T05:13:20Z",
+   "rows": 58,
+   "new": 13,
+   "sec": 26,
+   "ok": "2026-12-31T06:14:40Z",
    "err": ""
   },
   "os_kardzhali": {
@@ -3370,7 +3376,13 @@
    "adms_pazardzhik": 1,
    "os_pleven": 0,
    "adms_pleven": 5,
-   "srs": 211
+   "srs": 211,
+   "os_haskovo": 0,
+   "adms_haskovo": 26,
+   "os_sofia": 10,
+   "adms_sofia_o": 18,
+   "os_ruse": 5,
+   "adms_ruse": 13
   }
  },
  "report_shown": null,
