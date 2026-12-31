@@ -15,7 +15,13 @@
   "os_vtarnovo",
   "adms_vtarnovo",
   "os_yambol",
-  "adms_yambol"
+  "adms_yambol",
+  "adms_burgas",
+  "os_pazardzhik",
+  "adms_pazardzhik",
+  "os_pleven",
+  "adms_pleven",
+  "srs"
  ],
  "cov": {
   "rs_plovdiv": {
@@ -159,63 +165,63 @@
    "err": ""
   },
   "adms_burgas": {
-   "try": "2026-12-30T05:07:43Z",
+   "try": "2026-12-31T06:05:26Z",
    "first": "2026-12-21T21:20:40Z",
    "last_ok_try": true,
-   "rows": 324,
-   "new": 11,
-   "sec": 16,
-   "ok": "2026-12-30T05:07:43Z",
+   "rows": 337,
+   "new": 30,
+   "sec": 49,
+   "ok": "2026-12-31T06:05:26Z",
    "err": ""
   },
   "os_pazardzhik": {
-   "try": "2026-12-30T05:07:48Z",
+   "try": "2026-12-31T06:05:42Z",
    "first": "2026-12-21T21:20:52Z",
    "last_ok_try": true,
-   "rows": 54,
-   "new": 1,
-   "sec": 4,
-   "ok": "2026-12-30T05:07:48Z",
+   "rows": 36,
+   "new": 7,
+   "sec": 16,
+   "ok": "2026-12-31T06:05:42Z",
    "err": ""
   },
   "adms_pazardzhik": {
-   "try": "2026-12-30T05:08:02Z",
+   "try": "2026-12-31T06:05:51Z",
    "first": "2026-12-21T21:21:02Z",
    "last_ok_try": true,
-   "rows": 108,
-   "new": 7,
-   "sec": 14,
-   "ok": "2026-12-30T05:08:02Z",
+   "rows": 19,
+   "new": 1,
+   "sec": 8,
+   "ok": "2026-12-31T06:05:51Z",
    "err": ""
   },
   "os_pleven": {
-   "try": "2026-12-30T05:08:07Z",
+   "try": "2026-12-31T06:05:54Z",
    "first": "2026-12-21T21:21:14Z",
    "last_ok_try": true,
-   "rows": 46,
+   "rows": 39,
    "new": 0,
-   "sec": 4,
-   "ok": "2026-12-30T05:08:07Z",
+   "sec": 3,
+   "ok": "2026-12-31T06:05:54Z",
    "err": ""
   },
   "adms_pleven": {
-   "try": "2026-12-30T05:08:35Z",
+   "try": "2026-12-31T06:06:06Z",
    "first": "2026-12-21T21:21:18Z",
    "last_ok_try": true,
-   "rows": 115,
-   "new": 20,
-   "sec": 27,
-   "ok": "2026-12-30T05:08:35Z",
+   "rows": 128,
+   "new": 5,
+   "sec": 11,
+   "ok": "2026-12-31T06:06:06Z",
    "err": ""
   },
   "srs": {
-   "try": "2026-12-30T05:11:59Z",
+   "try": "2026-12-31T06:12:16Z",
    "first": "2026-12-21T21:27:20Z",
    "last_ok_try": true,
-   "rows": 2474,
-   "new": 151,
-   "sec": 203,
-   "ok": "2026-12-30T05:11:59Z",
+   "rows": 2589,
+   "new": 211,
+   "sec": 370,
+   "ok": "2026-12-31T06:12:16Z",
    "err": ""
   },
   "os_haskovo": {
@@ -3358,7 +3364,13 @@
    "os_vtarnovo": 4,
    "adms_vtarnovo": 3,
    "os_yambol": 1,
-   "adms_yambol": 5
+   "adms_yambol": 5,
+   "adms_burgas": 30,
+   "os_pazardzhik": 7,
+   "adms_pazardzhik": 1,
+   "os_pleven": 0,
+   "adms_pleven": 5,
+   "srs": 211
   }
  },
  "report_shown": null,
