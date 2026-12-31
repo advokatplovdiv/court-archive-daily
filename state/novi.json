@@ -116,7 +116,11 @@
   "rs_blagoevgrad",
   "rs_gdelchev",
   "rs_petrich",
-  "rs_razlog"
+  "rs_razlog",
+  "rs_sandanski",
+  "rs_dupnitsa",
+  "rs_kyustendil",
+  "os_burgas"
  ],
  "cov": {
   "rs_plovdiv": {
@@ -1270,43 +1274,43 @@
    "err": ""
   },
   "rs_sandanski": {
-   "try": "2026-12-30T05:26:04Z",
+   "try": "2026-12-31T06:32:56Z",
    "first": "2026-12-21T21:41:54Z",
    "last_ok_try": true,
-   "rows": 22,
-   "new": 4,
-   "sec": 9,
-   "ok": "2026-12-30T05:26:04Z",
+   "rows": 23,
+   "new": 0,
+   "sec": 7,
+   "ok": "2026-12-31T06:32:56Z",
    "err": ""
   },
   "rs_dupnitsa": {
-   "try": "2026-12-30T05:26:19Z",
+   "try": "2026-12-31T06:33:07Z",
    "first": "2026-12-21T21:42:01Z",
    "last_ok_try": true,
-   "rows": 26,
-   "new": 8,
-   "sec": 14,
-   "ok": "2026-12-30T05:26:19Z",
+   "rows": 29,
+   "new": 4,
+   "sec": 10,
+   "ok": "2026-12-31T06:33:07Z",
    "err": ""
   },
   "rs_kyustendil": {
-   "try": "2026-12-30T05:26:38Z",
+   "try": "2026-12-31T06:33:44Z",
    "first": "2026-12-21T21:42:28Z",
    "last_ok_try": true,
-   "rows": 72,
-   "new": 12,
-   "sec": 18,
-   "ok": "2026-12-30T05:26:38Z",
+   "rows": 85,
+   "new": 19,
+   "sec": 37,
+   "ok": "2026-12-31T06:33:44Z",
    "err": ""
   },
   "os_burgas": {
-   "try": "2026-12-30T05:26:43Z",
+   "try": "2026-12-31T06:34:07Z",
    "first": "2026-12-21T21:42:59Z",
    "last_ok_try": true,
-   "rows": 47,
-   "new": 1,
-   "sec": 5,
-   "ok": "2026-12-30T05:26:43Z",
+   "rows": 43,
+   "new": 10,
+   "sec": 22,
+   "ok": "2026-12-31T06:34:07Z",
    "err": ""
   },
   "rs_vratsa": {
@@ -3560,7 +3564,11 @@
    "rs_blagoevgrad": 17,
    "rs_gdelchev": 1,
    "rs_petrich": 5,
-   "rs_razlog": 0
+   "rs_razlog": 0,
+   "rs_sandanski": 0,
+   "rs_dupnitsa": 4,
+   "rs_kyustendil": 19,
+   "os_burgas": 10
   }
  },
  "report_shown": null,
