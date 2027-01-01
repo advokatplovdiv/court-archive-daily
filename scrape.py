@@ -305,6 +305,8 @@ def note_skipped(court, rows):
 
 def is_blank(data):
     """Празен файл: 0 байта или HTML само със скрипта на сървъра (f5_cspm), без текст."""
+    if b"f5_cspm" in data[:3000] and len(re.sub(rb"(?is)<script.*?</script>", b"", data).strip()) < 200:
+        return True                      # защитна страница при всякакъв размер (01.01.2027)
     if len(data) > 5000:
         return False
     return not re.sub(rb"(?is)<script.*?</script>", b"", data).strip()
