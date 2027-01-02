@@ -155,7 +155,11 @@
   "rs_kardzhali",
   "rs_ardino",
   "rs_ivaylovgrad",
-  "rs_krumovgrad"
+  "rs_krumovgrad",
+  "rs_momchilgrad",
+  "rs_smolyan",
+  "rs_devin",
+  "rs_zlatograd"
  ],
  "cov": {
   "rs_plovdiv": {
@@ -1699,43 +1703,43 @@
    "err": ""
   },
   "rs_momchilgrad": {
-   "try": "2027-01-01T07:44:42Z",
+   "try": "2027-01-02T08:09:45Z",
    "first": "2026-12-21T21:50:22Z",
    "last_ok_try": true,
    "rows": 3,
    "new": 0,
-   "sec": 8,
-   "ok": "2027-01-01T07:44:42Z",
+   "sec": 3,
+   "ok": "2027-01-02T08:09:45Z",
    "err": ""
   },
   "rs_smolyan": {
-   "try": "2027-01-01T07:44:56Z",
+   "try": "2027-01-02T08:09:49Z",
    "first": "2026-12-21T21:50:28Z",
    "last_ok_try": true,
-   "rows": 33,
-   "new": 5,
-   "sec": 13,
-   "ok": "2027-01-01T07:44:56Z",
+   "rows": 32,
+   "new": 0,
+   "sec": 3,
+   "ok": "2027-01-02T08:09:49Z",
    "err": ""
   },
   "rs_devin": {
-   "try": "2027-01-01T07:45:06Z",
+   "try": "2027-01-02T08:09:52Z",
    "first": "2026-12-21T21:50:32Z",
    "last_ok_try": true,
    "rows": 9,
    "new": 0,
-   "sec": 7,
-   "ok": "2027-01-01T07:45:06Z",
+   "sec": 3,
+   "ok": "2027-01-02T08:09:52Z",
    "err": ""
   },
   "rs_zlatograd": {
-   "try": "2027-01-01T07:45:12Z",
+   "try": "2027-01-02T08:09:55Z",
    "first": "2026-12-21T21:50:46Z",
    "last_ok_try": true,
    "rows": 24,
    "new": 0,
-   "sec": 6,
-   "ok": "2027-01-01T07:45:12Z",
+   "sec": 3,
+   "ok": "2027-01-02T08:09:55Z",
    "err": ""
   },
   "rs_madan": {
@@ -3990,7 +3994,11 @@
    "rs_kardzhali": 0,
    "rs_ardino": 0,
    "rs_ivaylovgrad": 0,
-   "rs_krumovgrad": 0
+   "rs_krumovgrad": 0,
+   "rs_momchilgrad": 0,
+   "rs_smolyan": 0,
+   "rs_devin": 0,
+   "rs_zlatograd": 0
   }
  },
  "report_shown": null,
